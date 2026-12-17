@@ -4,6 +4,8 @@ Progressive project-based preparation for the **Acquia Certified Developer** exa
 
 Build a real **Community Events Portal** with Drupal 11 + DDEV while practicing the exact scenario-style skills the exam tests.
 
+**[Open the interactive slideshow](https://lquessenberry.github.io/acquia-developer-speedrun/slides/)** — keyboard navigation, domain quizzes, copyable DDEV commands, and a checklist that saves in your browser.
+
 ## Exam Domains
 - Fundamentals (HTML/CSS, JS, Git) — 10%
 - Site Building — 30%
