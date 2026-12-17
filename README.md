@@ -6,6 +6,8 @@ Build a real **Community Events Portal** with Drupal 11 + DDEV while practicing 
 
 **[Open the interactive slideshow](https://lquessenberry.github.io/acquia-developer-speedrun/slides/)** — keyboard navigation, domain quizzes, copyable DDEV commands, and a checklist that saves in your browser.
 
+**[Open the practice quiz](https://lquessenberry.github.io/acquia-developer-speedrun/quiz/)** — 217 questions from free public mocks, blueprint 60-question sets, study or exam mode.
+
 ## Exam Domains
 - Fundamentals (HTML/CSS, JS, Git) — 10%
 - Site Building — 30%

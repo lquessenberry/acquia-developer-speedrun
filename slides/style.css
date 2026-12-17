@@ -41,7 +41,7 @@ body {
   right: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto auto 1fr auto auto;
   gap: 12px;
   align-items: center;
   padding: 14px 22px;
@@ -120,6 +120,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.8rem); }
 
 p, li { color: var(--ink); font-size: 1.05rem; line-height: 1.5; }
 .lede { font-size: 1.25rem; max-width: 42rem; color: #d5e3f4; }
+.lede a { color: var(--blue-2); }
 
 .grid {
   display: grid;

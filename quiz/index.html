@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acquia Developer practice quiz</title>
+  <meta name="description" content="Practice quiz for the Acquia Certified Developer exam (Drupal 10/11).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="brand" href="../">Guide</a>
+    <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+    <span class="meta" id="meta">Loading…</span>
+    <span class="timer" id="timer" hidden></span>
+  </header>
+
+  <main class="wrap">
+    <section id="setup" class="panel">
+      <p class="kicker">Acquia Certified Developer</p>
+      <h1>Practice quiz</h1>
+      <p class="lede">217 questions from free public mocks. Pick a set, then answer with the mouse or keys A–F. Also on the <a href="../slides/">slideshow</a>.</p>
+      <p id="loadError" class="error" hidden></p>
+
+      <h2>Quick start</h2>
+      <div class="presets" id="presets"></div>
+
+      <h2>Custom set</h2>
+      <form id="custom" class="custom">
+        <fieldset>
+          <legend>Level</legend>
+          <label><input type="checkbox" name="level" value="beginner" checked> Beginner</label>
+          <label><input type="checkbox" name="level" value="intermediate" checked> Intermediate</label>
+          <label><input type="checkbox" name="level" value="expert" checked> Expert</label>
+        </fieldset>
+        <fieldset>
+          <legend>Domain</legend>
+          <label><input type="checkbox" name="domain" value="web-fundamentals" checked> Web fundamentals</label>
+          <label><input type="checkbox" name="domain" value="site-building" checked> Site building</label>
+          <label><input type="checkbox" name="domain" value="front-end" checked> Front end</label>
+          <label><input type="checkbox" name="domain" value="back-end" checked> Back end</label>
+        </fieldset>
+        <fieldset>
+          <legend>Options</legend>
+          <label><input type="checkbox" name="examMode"> Exam mode (score at the end)</label>
+          <label><input type="checkbox" name="timer"> 90-minute timer</label>
+          <label><input type="checkbox" name="skipCorrect"> Skip questions I already got right here</label>
+          <label><input type="checkbox" name="onlyMissed"> Only questions I missed here</label>
+          <label><input type="checkbox" name="caveats"> Drupal 11 caveats only</label>
+        </fieldset>
+        <label class="count-label">Question count
+          <input type="number" name="count" min="1" max="217" value="20">
+        </label>
+        <button type="submit" class="primary">Start custom quiz</button>
+      </form>
+
+      <p class="lede">Questions from <a href="https://wassimbensassi.com/mock-exam/">Wassim Ben Sassi</a> and <a href="https://open-exam-prep.com/exams/technology/acquia">OpenExamPrep</a> free samples. Independent prep, not an Acquia exam dump.</p>
+    </section>
+
+    <section id="quiz" class="panel" hidden>
+      <p class="kicker" id="qKicker"></p>
+      <h2 id="qText"></h2>
+      <div class="choices" id="choices"></div>
+      <p class="feedback" id="feedback" hidden></p>
+      <p class="notes" id="notes" hidden></p>
+      <div class="actions">
+        <button type="button" id="flagBtn">Flag</button>
+        <button type="button" id="prevBtn">Previous</button>
+        <button type="button" class="primary" id="nextBtn">Next</button>
+      </div>
+    </section>
+
+    <section id="results" class="panel" hidden>
+      <p class="kicker">Result</p>
+      <h1 id="scoreTitle"></h1>
+      <p class="lede" id="scoreLead"></p>
+      <div class="grid four" id="domainScores"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="reviewMissed">Review missed</button>
+        <button type="button" id="downloadLog">Download log</button>
+        <button type="button" id="again">New quiz</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <p class="hint" id="hint" hidden>A–F select · Enter next · P previous · F flag · Esc setup</p>
+  <script src="quiz.js"></script>
+</body>
+</html>
