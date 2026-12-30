@@ -17,10 +17,13 @@
   const setupEl = document.getElementById("setup");
   const quizEl = document.getElementById("quiz");
   const resultsEl = document.getElementById("results");
+  const examReviewEl = document.getElementById("examReview");
   const loadError = document.getElementById("loadError");
   const meta = document.getElementById("meta");
   const bar = document.getElementById("bar");
   const timerEl = document.getElementById("timer");
+  const qtimerEl = document.getElementById("qtimer");
+  const streakEl = document.getElementById("streak");
   const hintEl = document.getElementById("hint");
 
   let bank = [];
@@ -82,6 +85,7 @@
       if (opts.domains && opts.domains.length && opts.domains.indexOf(q.domain) === -1) return false;
       if (opts.idPrefix && q.id.indexOf(opts.idPrefix) !== 0) return false;
       if (opts.caveats && (q.tags || []).indexOf("drupal11-caveat") === -1 && !q.notes) return false;
+      if (opts.tag && (q.tags || []).indexOf(opts.tag) === -1) return false;
       const record = history[q.id];
       if (opts.skipCorrect && record && record.lastCorrect) return false;
       if (opts.onlyMissed && !(record && record.lastCorrect === false)) return false;
@@ -99,6 +103,11 @@
       title: config.title,
       examMode: Boolean(config.examMode),
       timer: Boolean(config.timer),
+      boss: Boolean(config.boss),
+      perQuestion: config.perQuestion || 0,
+      streak: 0,
+      bestStreak: 0,
+      questionEndsAt: null,
       startedAt: Date.now(),
       endsAt: config.timer ? Date.now() + 90 * 60 * 1000 : null,
       index: 0,
@@ -116,12 +125,15 @@
           source: q.source,
           selected: [],
           flagged: false,
-          revealed: false
+          revealed: false,
+          timedOut: false
         };
       })
     };
+    if (session.boss) session.examMode = false;
     setupEl.hidden = true;
     resultsEl.hidden = true;
+    examReviewEl.hidden = true;
     quizEl.hidden = false;
     hintEl.hidden = false;
     timerEl.hidden = !session.timer;
@@ -130,8 +142,50 @@
       tickTimer();
       timerId = setInterval(tickTimer, 1000);
     }
+    streakEl.hidden = !session.boss;
+    updateStreak();
+    startQuestionTimer();
     renderQuestion();
   }
+
+  function updateStreak() {
+    if (!session || !session.boss) return;
+    streakEl.textContent = "Streak " + session.streak + " · best " + session.bestStreak;
+  }
+
+  function startQuestionTimer() {
+    if (questionTimerId) clearInterval(questionTimerId);
+    questionTimerId = null;
+    if (!session.boss || !session.perQuestion) {
+      qtimerEl.hidden = true;
+      return;
+    }
+    qtimerEl.hidden = false;
+    session.questionEndsAt = Date.now() + session.perQuestion * 1000;
+    tickQuestionTimer();
+    questionTimerId = setInterval(tickQuestionTimer, 250);
+  }
+
+  function tickQuestionTimer() {
+    if (!session || !session.boss) return;
+    const q = current();
+    if (q.revealed) {
+      qtimerEl.textContent = "—";
+      return;
+    }
+    const left = Math.max(0, session.questionEndsAt - Date.now());
+    qtimerEl.textContent = Math.ceil(left / 1000) + "s";
+    qtimerEl.classList.toggle("fail", left <= 10000);
+    if (left <= 0) {
+      q.timedOut = true;
+      q.revealed = true;
+      session.streak = 0;
+      updateStreak();
+      renderQuestion();
+    }
+  }
+
+  let questionTimerId = null;
 
   function tickTimer() {
     const left = session.endsAt - Date.now();
@@ -157,7 +211,9 @@
     meta.textContent = n + " / " + total;
     bar.style.width = (n / total) * 100 + "%";
     document.getElementById("qKicker").textContent =
-      q.id + " · " + q.level + " · " + DOMAIN_LABEL[q.domain] + (q.flagged ? " · flagged" : "");
+      (session.examMode
+        ? "Question " + n + " of " + total
+        : q.id + " · " + q.level + " · " + DOMAIN_LABEL[q.domain]) + (q.flagged ? " · flagged" : "");
     document.getElementById("qText").innerHTML = escapeHtml(q.question);
     const box = document.getElementById("choices");
     box.innerHTML = q.options.map(function (opt) {
@@ -174,25 +230,28 @@
     const feedback = document.getElementById("feedback");
     const notes = document.getElementById("notes");
     if (q.revealed) {
-      const ok = sameSet(q.selected, q.correct);
+      const ok = !q.timedOut && q.selected.length > 0 && sameSet(q.selected, q.correct);
       feedback.hidden = false;
-      feedback.textContent = (ok ? "Correct. " : "Incorrect. Answer: " + q.correct.join(", ") + ". ") +
-        (q.explanation || "");
+      const lead = q.timedOut ? "Time's up. " : (ok ? "Correct. " : "Incorrect. ");
+      const label = session.boss ? "Trap breakdown: " : "";
+      feedback.textContent = lead + (ok ? "" : "Answer: " + q.correct.join(", ") + ". ") +
+        label + (q.explanation || "");
       notes.hidden = !q.notes;
       notes.textContent = q.notes || "";
     } else {
       feedback.hidden = true;
       notes.hidden = true;
     }
-    document.getElementById("prevBtn").disabled = session.index === 0;
+    document.getElementById("prevBtn").disabled = session.boss || session.index === 0;
     document.getElementById("nextBtn").textContent =
-      session.index === session.questions.length - 1 ? "Finish" : "Next";
+      session.index === session.questions.length - 1 ? (session.examMode ? "Review" : "Finish") : "Next";
     document.getElementById("flagBtn").textContent = q.flagged ? "Unflag" : "Flag";
   }
 
   function toggleChoice(key) {
     const q = current();
     if (q.revealed && !session.examMode) return;
+    if (q.timedOut) return;
     if (q.multi_select) {
       const i = q.selected.indexOf(key);
       if (i === -1) q.selected.push(key);
@@ -201,23 +260,36 @@
       q.selected = [key];
     }
     if (!session.examMode) q.revealed = true;
+    if (session.boss && q.revealed && !q.scored) {
+      q.scored = true;
+      if (sameSet(q.selected, q.correct)) {
+        session.streak += 1;
+        session.bestStreak = Math.max(session.bestStreak, session.streak);
+      } else {
+        session.streak = 0;
+      }
+      updateStreak();
+    }
     renderQuestion();
   }
 
   function go(delta) {
     const next = session.index + delta;
+    if (session.boss && delta < 0) return;
     if (next < 0) return;
     if (next >= session.questions.length) {
-      finish();
+      if (session.examMode) showExamReview();
+      else finish();
       return;
     }
     session.index = next;
+    if (session.boss && !current().revealed) startQuestionTimer();
     renderQuestion();
   }
 
   function grade() {
     return session.questions.map(function (q) {
-      const ok = q.selected.length > 0 && sameSet(q.selected, q.correct);
+      const ok = !q.timedOut && q.selected.length > 0 && sameSet(q.selected, q.correct);
       history[q.id] = {
         lastCorrect: ok,
         lastAnswer: q.selected.slice(),
@@ -227,8 +299,35 @@
     });
   }
 
+  function showExamReview() {
+    const qs = session.questions;
+    const answered = qs.filter(function (q) { return q.selected.length > 0; }).length;
+    const flagged = qs.filter(function (q) { return q.flagged; }).length;
+    document.getElementById("examReviewSummary").textContent =
+      answered + " of " + qs.length + " answered · " + (qs.length - answered) + " unanswered · " +
+      flagged + " flagged. Select a question to go back to it.";
+    document.getElementById("examReviewGrid").innerHTML = qs.map(function (q, i) {
+      const done = q.selected.length > 0;
+      return '<button type="button" class="review-cell' + (done ? "" : " unanswered") +
+        (q.flagged ? " flagged" : "") + '" data-jump="' + i + '"><b>' + (i + 1) + "</b><span>" +
+        (done ? "Answered: " + escapeHtml(q.selected.slice().sort().join(", ")) : "Unanswered") +
+        (q.flagged ? " · flagged" : "") + "</span></button>";
+    }).join("");
+    quizEl.hidden = true;
+    examReviewEl.hidden = false;
+  }
+
+  function leaveExamReview(index) {
+    examReviewEl.hidden = true;
+    quizEl.hidden = false;
+    if (typeof index === "number") session.index = index;
+    renderQuestion();
+  }
+
   function finish() {
+    examReviewEl.hidden = true;
     if (timerId) clearInterval(timerId);
+    if (questionTimerId) clearInterval(questionTimerId);
     const graded = grade();
     saveHistory();
     const right = graded.filter(function (row) { return row.ok; }).length;
@@ -246,7 +345,8 @@
       '<span class="' + (pass ? "pass" : "fail") + '">' + pct + "%</span> · " + right + " / " + total;
     document.getElementById("scoreLead").textContent =
       (pass ? "At or above the 65% pass mark. " : "Below 65%. Review the misses, then run another set. ") +
-      session.title + " · " + Math.round((Date.now() - session.startedAt) / 60000) + " min";
+      session.title + " · " + Math.round((Date.now() - session.startedAt) / 60000) + " min" +
+      (session.boss ? " · best streak " + session.bestStreak : "");
     const byDomain = {};
     graded.forEach(function (row) {
       const d = row.q.domain;
@@ -270,7 +370,7 @@
       const q = row.q;
       return '<article class="review-item"><p class="kicker">' + escapeHtml(q.id) + " · " +
         DOMAIN_LABEL[q.domain] + '</p><h2>' + escapeHtml(q.question) + "</h2><p>Your answer: " +
-        (q.selected.join(", ") || "—") + " · Correct: " + q.correct.join(", ") +
+        (q.timedOut ? "time's up" : (q.selected.join(", ") || "—")) + " · Correct: " + q.correct.join(", ") +
         (row.ok ? " · right" : " · wrong") + "</p><p>" + escapeHtml(q.explanation || "") + "</p>" +
         (q.notes ? "<p>" + escapeHtml(q.notes) + "</p>" : "") + "</article>";
     }).join("");
@@ -303,7 +403,11 @@
 
   function resetSetup() {
     if (timerId) clearInterval(timerId);
+    if (questionTimerId) clearInterval(questionTimerId);
+    qtimerEl.hidden = true;
+    streakEl.hidden = true;
     session = null;
+    examReviewEl.hidden = true;
     quizEl.hidden = true;
     resultsEl.hidden = true;
     setupEl.hidden = false;
@@ -342,7 +446,10 @@
       title: "Wassim expert (60)",
       detail: "Exact expert mock. Study mode.",
       run: function () {
-        startSession(filterPool({ idPrefix: "exp-" }), { title: "Wassim expert" });
+        const qs = bank.filter(function (q) {
+          return q.id.indexOf("exp-") === 0 && Number(q.id.slice(4)) <= 60;
+        });
+        startSession(qs, { title: "Wassim expert" });
       }
     },
     {
@@ -360,6 +467,76 @@
       }
     }
   ];
+
+  function tagPool(tag) {
+    return shuffle(bank.filter(function (q) { return (q.tags || []).indexOf(tag) !== -1; }));
+  }
+
+  const hardPresets = [
+    {
+      title: "Hard Blueprint Mock (60)",
+      detail: "6 / 18 / 15 / 21 by domain, intermediate and expert only (no beginner). Exam mode, 90 minutes.",
+      run: function () {
+        const pool = bank.filter(function (q) { return q.level !== "beginner"; });
+        startSession(sampleBlueprint(pool), { title: "Hard Blueprint Mock", examMode: true, timer: true });
+      }
+    },
+    {
+      title: "Twig + PHP Gauntlet (60)",
+      detail: "60 front-end and back-end questions, intermediate and expert only. Exam mode, 90 minutes.",
+      run: function () {
+        const pool = shuffle(bank.filter(function (q) {
+          return (q.domain === "front-end" || q.domain === "back-end") && q.level !== "beginner";
+        }));
+        startSession(pool.slice(0, 60), { title: "Twig + PHP Gauntlet", examMode: true, timer: true });
+      }
+    },
+    {
+      title: "Twig Syntax Traps",
+      detail: "30 hard Twig look-alikes: without, attach_library, attributes, trans, SDC. Instant trap breakdown.",
+      run: function () {
+        startSession(tagPool("twig-syntax-traps"), { title: "Twig Syntax Traps" });
+      }
+    },
+    {
+      title: "PHP & Backend Traps",
+      detail: "33 hard PHP 8 / DI / cache / render / entity / form / route look-alikes. Instant trap breakdown.",
+      run: function () {
+        startSession(tagPool("php-backend-traps"), { title: "PHP & Backend Traps" });
+      }
+    },
+    {
+      title: "Drupal 11 Deltas",
+      detail: "18 hard questions on PHP 8.3, Symfony 7, SDC, Recipes, Access Policy API, OOP hooks.",
+      run: function () {
+        startSession(tagPool("drupal-11-deltas"), { title: "Drupal 11 Deltas" });
+      }
+    },
+    {
+      title: "Hard Mode Speed Run / Boss Rush",
+      detail: "30 mixed hard drills, 45 seconds per question, streak tracking, no going back, instant trap breakdown.",
+      run: function () {
+        const pool = shuffle(bank.filter(function (q) { return (q.tags || []).indexOf("hard-drill") !== -1; }));
+        startSession(pool.slice(0, 30), {
+          title: "Boss Rush",
+          boss: true,
+          perQuestion: 45
+        });
+      }
+    }
+  ];
+
+  document.getElementById("hardPresets").innerHTML = hardPresets.map(function (p, i) {
+    return '<button type="button" class="card hard" data-hard="' + i + '"><b>' + p.title +
+      "</b><span>" + p.detail + "</span></button>";
+  }).join("");
+
+  document.getElementById("hardPresets").addEventListener("click", function (event) {
+    const btn = event.target.closest("[data-hard]");
+    if (!btn) return;
+    loadError.hidden = true;
+    hardPresets[Number(btn.dataset.hard)].run();
+  });
 
   document.getElementById("presets").innerHTML = presets.map(function (p, i) {
     return '<button type="button" class="card" data-preset="' + i + '"><b>' + p.title +
@@ -382,7 +559,8 @@
       domains: domains,
       skipCorrect: form.skipCorrect.checked,
       onlyMissed: form.onlyMissed.checked,
-      caveats: form.caveats.checked
+      caveats: form.caveats.checked,
+      tag: form.hardOnly.checked ? "hard-drill" : null
     });
     pool = shuffle(pool);
     const count = Number(form.count.value) || pool.length;
@@ -399,6 +577,12 @@
   });
   document.getElementById("nextBtn").addEventListener("click", function () { go(1); });
   document.getElementById("prevBtn").addEventListener("click", function () { go(-1); });
+  document.getElementById("examReviewBack").addEventListener("click", function () { leaveExamReview(); });
+  document.getElementById("examSubmit").addEventListener("click", finish);
+  document.getElementById("examReviewGrid").addEventListener("click", function (event) {
+    const btn = event.target.closest("[data-jump]");
+    if (btn) leaveExamReview(Number(btn.dataset.jump));
+  });
   document.getElementById("flagBtn").addEventListener("click", function () {
     current().flagged = !current().flagged;
     renderQuestion();
@@ -409,6 +593,10 @@
 
   document.addEventListener("keydown", function (event) {
     if (setupEl.hidden === false) return;
+    if (examReviewEl.hidden === false) {
+      if (event.key === "Escape") resetSetup();
+      return;
+    }
     if (event.target.tagName === "INPUT") return;
     const key = event.key.toUpperCase();
     if ("ABCDEF".indexOf(key) !== -1 && quizEl.hidden === false) {
@@ -435,6 +623,10 @@
     .then(function (doc) {
       bank = doc.questions || [];
       meta.textContent = bank.length + " questions";
+      const bankCount = document.getElementById("bankCount");
+      if (bankCount) bankCount.textContent = String(bank.length);
+      const countInput = document.querySelector('#custom input[name="count"]');
+      if (countInput) countInput.max = String(bank.length);
     })
     .catch(function (err) {
       loadError.hidden = false;
