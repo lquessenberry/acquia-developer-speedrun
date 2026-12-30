@@ -6,7 +6,44 @@ Build a real **Community Events Portal** with Drupal 11 + DDEV while practicing 
 
 **[Open the interactive slideshow](https://lquessenberry.github.io/acquia-developer-speedrun/slides/)** — keyboard navigation, domain quizzes, copyable DDEV commands, and a checklist that saves in your browser.
 
-**[Open the practice quiz](https://lquessenberry.github.io/acquia-developer-speedrun/quiz/)** — 217 questions from free public mocks, blueprint 60-question sets, study or exam mode.
+**[Open the practice quiz](https://lquessenberry.github.io/acquia-developer-speedrun/quiz/)** — 423 questions from free public mocks and original hard drills, timed blueprint exams, Twig, PHP and Drupal 11 syntax-trap drills, and study or exam mode.
+
+**[Open the syntax-trap cheat sheets](https://lquessenberry.github.io/acquia-developer-speedrun/cheat-sheets/)** — side-by-side Twig and PHP look-alikes and a Drupal 11 quick reference.
+
+## Practice quiz
+
+The quiz has 423 questions: 60 beginner, 164 intermediate and 199 expert.
+
+| Mode | Questions | Behavior |
+| --- | --- | --- |
+| Blueprint mock | 60 | Weighted by exam domain; 90 minutes, exam mode |
+| Hard Blueprint Mock | 60 | Weighted by exam domain; intermediate and expert only; 90 minutes |
+| Twig + PHP Gauntlet | 60 | Intermediate and expert front-end and back-end questions; 90 minutes |
+| Twig Syntax Traps | 30 | Look-alike Twig choices |
+| PHP & Backend Traps | 33 | Look-alike PHP and Drupal API choices |
+| Drupal 11 Deltas | 18 | Changes and features in Drupal 11 |
+| Hard Mode Speed Run / Boss Rush | 30 | 45 seconds per question, streak tracking, no going back |
+| Wassim beginner, intermediate, expert | 60 each | The original mock exams |
+| Custom set | Your choice | Filter by level and domain, including **Hard drills only** (81 questions) |
+
+Exam mode hides question details and feedback until you submit. Flag questions, review answered and unanswered ones, then get your result against the 65% pass mark with a breakdown by domain.
+
+### Question sources
+
+- [Wassim Ben Sassi Mock Exams](https://wassimbensassi.com/mock-exam/): 180 questions.
+- [OpenExamPrep](https://open-exam-prep.com/exams/technology/acquia): 37 free sample questions.
+- [jimz0rRW/drupal-11-mock-exams](https://github.com/jimz0rRW/drupal-11-mock-exams): 125 questions (71 front end, 54 developer and back end), used under the [MIT License](quiz/LICENSE-jimz0rRW-drupal-11-mock-exams.txt). Some questions and answer options were adapted, and option order was shuffled.
+- Original hard drills: 81 questions.
+
+Independent preparation material; not affiliated with Acquia.
+
+To run the site locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/quiz/.
 
 ## Exam Domains
 - Fundamentals (HTML/CSS, JS, Git) — 10%
