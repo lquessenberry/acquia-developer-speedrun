@@ -15,6 +15,8 @@
     <a class="brand" href="../">Guide</a>
     <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
     <span class="meta" id="meta">Loading…</span>
+    <span class="streak" id="streak" hidden></span>
+    <span class="timer qtimer" id="qtimer" hidden></span>
     <span class="timer" id="timer" hidden></span>
   </header>
 
@@ -22,8 +24,12 @@
     <section id="setup" class="panel">
       <p class="kicker">Acquia Certified Developer</p>
       <h1>Practice quiz</h1>
-      <p class="lede">217 questions from free public mocks. Pick a set, then answer with the mouse or keys A–F. Also on the <a href="../slides/">slideshow</a>.</p>
+      <p class="lede"><span id="bankCount">423</span> questions from free public mocks and original hard drills, including 81 hard syntax-trap drills. Pick a set, then answer with the mouse or keys A–F. Also on the <a href="../slides/">slideshow</a>.</p>
       <p id="loadError" class="error" hidden></p>
+
+      <h2>Harder training sessions</h2>
+      <p class="lede small">Practice near-identical choices that differ by one syntax or API detail. See the <a href="../cheat-sheets/">syntax-trap cheat sheets</a>.</p>
+      <div class="presets" id="hardPresets"></div>
 
       <h2>Quick start</h2>
       <div class="presets" id="presets"></div>
@@ -50,14 +56,15 @@
           <label><input type="checkbox" name="skipCorrect"> Skip questions I already got right here</label>
           <label><input type="checkbox" name="onlyMissed"> Only questions I missed here</label>
           <label><input type="checkbox" name="caveats"> Drupal 11 caveats only</label>
+          <label><input type="checkbox" name="hardOnly"> Hard drills only</label>
         </fieldset>
         <label class="count-label">Question count
-          <input type="number" name="count" min="1" max="217" value="20">
+          <input type="number" name="count" min="1" max="423" value="20">
         </label>
         <button type="submit" class="primary">Start custom quiz</button>
       </form>
 
-      <p class="lede">Questions from <a href="https://wassimbensassi.com/mock-exam/">Wassim Ben Sassi</a> and <a href="https://open-exam-prep.com/exams/technology/acquia">OpenExamPrep</a> free samples. Independent prep, not an Acquia exam dump.</p>
+      <p class="lede">Questions from <a href="https://wassimbensassi.com/mock-exam/">Wassim Ben Sassi</a>, <a href="https://open-exam-prep.com/exams/technology/acquia">OpenExamPrep</a> free samples, and <a href="https://github.com/jimz0rRW/drupal-11-mock-exams">jimz0rRW Drupal 11 Mock Exams</a> (<a href="LICENSE-jimz0rRW-drupal-11-mock-exams.txt">MIT License</a>, some answers adapted), plus original hard drills. Independent prep, not an Acquia exam dump.</p>
     </section>
 
     <section id="quiz" class="panel" hidden>
@@ -70,6 +77,17 @@
         <button type="button" id="flagBtn">Flag</button>
         <button type="button" id="prevBtn">Previous</button>
         <button type="button" class="primary" id="nextBtn">Next</button>
+      </div>
+    </section>
+
+    <section id="examReview" class="panel" hidden>
+      <p class="kicker">Review before submitting</p>
+      <h1>Check your answers</h1>
+      <p class="lede" id="examReviewSummary"></p>
+      <div class="review-grid" id="examReviewGrid"></div>
+      <div class="actions">
+        <button type="button" id="examReviewBack">Back to questions</button>
+        <button type="button" class="primary" id="examSubmit">Submit exam</button>
       </div>
     </section>
 

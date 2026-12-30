@@ -1,0 +1,18 @@
+.sheet { max-width: 1080px; line-height: 1.55; }
+.sheet a, .toc a { color: var(--blue-2); }
+.sheet p { color: #d5e3f4; }
+.toc { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 24px 0; }
+.sheet h2 { margin-top: 36px; font-size: 1.5rem; scroll-margin-top: 80px; }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 16px 0; background: var(--card); }
+.sheet th, .sheet td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.sheet th { color: var(--gold); font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; }
+.sheet code { font-family: var(--mono); font-size: 0.88em; color: #bde6ff; background: rgba(77, 178, 232, 0.1); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.back { margin-top: 32px; }
+@media (max-width: 720px) {
+  .sheet table, .sheet tbody, .sheet tr, .sheet td { display: block; width: 100%; }
+  .sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sheet table { background: none; }
+  .sheet tr { margin: 0 0 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .sheet td { border: 0; padding: 6px 0; }
+  .sheet td::before { content: attr(data-label); display: block; color: var(--muted); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; margin-bottom: 2px; }
+}

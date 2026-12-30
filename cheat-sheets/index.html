@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntax-trap cheat sheets (Drupal 11)</title>
+  <meta name="description" content="Twig, PHP and Drupal 11 syntax-trap cheat sheets for the Acquia Certified Developer exam.">
+  <link rel="stylesheet" href="../quiz/quiz.css">
+  <link rel="stylesheet" href="cheat-sheets.css">
+</head>
+<body>
+  <header class="chrome">
+    <a class="brand" href="../">Guide</a>
+    <a href="../quiz/">Practice quiz</a>
+    <a href="../slides/">Slideshow</a>
+  </header>
+  <main class="wrap sheet">
+<h1>Syntax-trap cheat sheets (Drupal 11)</h1>
+<p>Quick reference for the Acquia Certified Developer — Drupal 11. The exam leans on near-identical choices that differ by one character, separator or API name. Read the <strong>Use this</strong> column, then run the matching hard session in the quiz.</p>
+<p>These hard sessions are available in the <a href="../quiz/">practice quiz</a>:</p>
+<table>
+<thead><tr><th scope="col">Session</th><th scope="col">Questions</th><th scope="col">Tag</th></tr></thead>
+<tbody>
+<tr><td data-label="Session"><div>Twig Syntax Traps</div></td><td data-label="Questions"><div>30 (<code>exp-061</code>..<code>exp-090</code>)</div></td><td data-label="Tag"><div><code>twig-syntax-traps</code></div></td></tr>
+<tr><td data-label="Session"><div>PHP &amp; Backend Traps</div></td><td data-label="Questions"><div>33 (<code>exp-091</code>..<code>exp-123</code>)</div></td><td data-label="Tag"><div><code>php-backend-traps</code></div></td></tr>
+<tr><td data-label="Session"><div>Drupal 11 Deltas</div></td><td data-label="Questions"><div>18 (<code>exp-124</code>..<code>exp-141</code>)</div></td><td data-label="Tag"><div><code>drupal-11-deltas</code></div></td></tr>
+<tr><td data-label="Session"><div>Hard Mode Speed Run / Boss Rush</div></td><td data-label="Questions"><div>30 mixed, 45 s per question, streak, no going back</div></td><td data-label="Tag"><div><code>hard-drill</code></div></td></tr>
+</tbody>
+</table>
+<nav class="toc" aria-label="Cheat sheet sections"><a href="#section-1">1. Twig look-alikes</a><a href="#section-2">2. PHP and Drupal backend look-alikes</a><a href="#section-3">3. Drupal 11 delta quick reference</a></nav>
+<h2 id="section-1">1. Twig look-alikes</h2>
+<table>
+<thead><tr><th scope="col">Use this</th><th scope="col">Look-alike trap</th><th scope="col">Why the trap fails</th></tr></thead>
+<tbody>
+<tr><td data-label="Use this"><div><code>{{ content|without(&#x27;field_x&#x27;) }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ content.without(&#x27;field_x&#x27;) }}</code></div></td><td data-label="Why the trap fails"><div><code>without</code> is a <strong>filter</strong> (pipe), not a method.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ content|without(&#x27;field_x&#x27;) }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ content|without(field_x) }}</code></div></td><td data-label="Why the trap fails"><div>Unquoted <code>field_x</code> is a variable, not the field name.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ attach_library(&#x27;theme/lib&#x27;) }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ attach_library(&#x27;theme:lib&#x27;) }}</code></div></td><td data-label="Why the trap fails"><div>Libraries use a <strong>slash</strong>. The colon is for SDC component IDs.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{% include &#x27;theme:component&#x27; %}</code></div></td><td data-label="Look-alike trap"><div><code>{% include &#x27;theme/component&#x27; %}</code></div></td><td data-label="Why the trap fails"><div>SDC IDs are <code>provider:component</code>.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ attributes.addClass(&#x27;x&#x27;) }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ attributes.add_class(&#x27;x&#x27;) }}</code></div></td><td data-label="Why the trap fails"><div>Attribute methods are camelCase.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ attributes.removeClass(&#x27;x&#x27;) }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ attributes|without(&#x27;x&#x27;) }}</code></div></td><td data-label="Why the trap fails"><div><code>without</code> works on render arrays, not classes.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ attributes.setAttribute(&#x27;id&#x27;, value) }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ attributes.setAttribute(&#x27;id&#x27;) }}</code></div></td><td data-label="Why the trap fails"><div><code>setAttribute</code> needs the value too.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{% set a = create_attribute() %}</code></div></td><td data-label="Look-alike trap"><div><code>{% set a = create_attributes() %}</code></div></td><td data-label="Why the trap fails"><div>The function is singular: <code>create_attribute()</code>.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ &#x27;Hi @name&#x27;|t({&#x27;@name&#x27;: name}) }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ &#x27;Hi @name&#x27;|t({&#x27;%name&#x27;: name}) }}</code></div></td><td data-label="Why the trap fails"><div>The placeholder key must match, prefix included.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{% trans %}...{% endtrans %}</code></div></td><td data-label="Look-alike trap"><div><code>{% translate %}</code> / <code>{{ t() }}</code></div></td><td data-label="Why the trap fails"><div>Drupal Twig has the <code>|t</code> filter and the <code>{% trans %}</code> tag.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ name }}</code> inside <code>{% trans %}</code></div></td><td data-label="Look-alike trap"><div>assuming it is unescaped</div></td><td data-label="Why the trap fails"><div>Plain trans placeholders are escaped (like <code>@</code>). Use <code>|passthrough</code> for <code>!</code>, <code>|placeholder</code> for <code>%</code>.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ content.field_x }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ node.field_x.value }}</code></div></td><td data-label="Why the trap fails"><div><code>content</code> is rendered output; <code>node.field_x.value</code> is the raw value.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ node.field_ref.entity.label }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ node.field_ref.target_id }}</code></div></td><td data-label="Why the trap fails"><div><code>target_id</code> (and <code>.value</code>) is the ID; <code>.entity</code> is the referenced entity.</div></td></tr>
+<tr><td data-label="Use this"><div><code>#plain_text</code></div></td><td data-label="Look-alike trap"><div><code>#markup</code></div></td><td data-label="Why the trap fails"><div><code>#plain_text</code> is escaped. <code>#markup</code> goes through <code>Xss::filterAdmin()</code> and trusts <code>MarkupInterface</code>.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ value }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ value|raw }}</code></div></td><td data-label="Why the trap fails"><div><code>raw</code> turns off auto-escaping.</div></td></tr>
+<tr><td data-label="Use this"><div><code>node--article--teaser.html.twig</code></div></td><td data-label="Look-alike trap"><div><code>node__article__teaser.html.twig</code></div></td><td data-label="Why the trap fails"><div>Template suggestions use <strong>double hyphens</strong>. Double underscores belong to preprocess function names.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{% include &#x27;x.html.twig&#x27; with {...} only %}</code></div></td><td data-label="Look-alike trap"><div><code>{% embed %}</code> / <code>{% extends %}</code></div></td><td data-label="Why the trap fails"><div><code>embed</code> overrides blocks; <code>extends</code> must be the first tag and inherits a parent.</div></td></tr>
+<tr><td data-label="Use this"><div><code>path(&#x27;route&#x27;)</code></div></td><td data-label="Look-alike trap"><div><code>url(&#x27;route&#x27;)</code></div></td><td data-label="Why the trap fails"><div><code>path()</code> is relative; <code>url()</code> is absolute.</div></td></tr>
+<tr><td data-label="Use this"><div><code>link(text, url)</code></div></td><td data-label="Look-alike trap"><div><code>link(url, text)</code></div></td><td data-label="Why the trap fails"><div>Link text comes first.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{ active_theme() }}</code></div></td><td data-label="Look-alike trap"><div><code>{{ active_theme_path() }}</code></div></td><td data-label="Why the trap fails"><div><code>active_theme()</code> is the machine name; <code>active_theme_path()</code> is the path.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{% set x = &#x27;y&#x27; %}</code></div></td><td data-label="Look-alike trap"><div><code>{{ set x = &#x27;y&#x27; }}</code></div></td><td data-label="Why the trap fails"><div>Assignment is a tag, not a print statement.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{% apply spaceless %}...{% endapply %}</code></div></td><td data-label="Look-alike trap"><div><code>{% spaceless %}</code></div></td><td data-label="Why the trap fails"><div>The <code>spaceless</code> tag was removed in Twig 3. Prefer <code>{{- -}}</code> whitespace control; the spaceless filter is deprecated since Twig 3.12.</div></td></tr>
+<tr><td data-label="Use this"><div><code>items|filter(i =&gt; i.on)</code></div></td><td data-label="Look-alike trap"><div><code>items|map(...)</code></div></td><td data-label="Why the trap fails"><div><code>filter</code> keeps matches; <code>map</code> transforms every item.</div></td></tr>
+<tr><td data-label="Use this"><div><code>items|batch(3)</code></div></td><td data-label="Look-alike trap"><div><code>items|slice(3)</code></div></td><td data-label="Why the trap fails"><div><code>batch</code> groups into chunks of 3; <code>slice</code> extracts a portion.</div></td></tr>
+<tr><td data-label="Use this"><div><code>a|merge(b)</code></div></td><td data-label="Look-alike trap"><div><code>a|join(b)</code></div></td><td data-label="Why the trap fails"><div><code>merge</code> combines arrays; <code>join</code> makes a string.</div></td></tr>
+<tr><td data-label="Use this"><div><code>{{- title -}}</code></div></td><td data-label="Look-alike trap"><div><code>{{ title|spaceless }}</code></div></td><td data-label="Why the trap fails"><div>Hyphens in print delimiters trim surrounding whitespace.</div></td></tr>
+</tbody>
+</table>
+<h2 id="section-2">2. PHP and Drupal backend look-alikes</h2>
+<table>
+<thead><tr><th scope="col">Use this</th><th scope="col">Look-alike trap</th><th scope="col">Why the trap fails</th></tr></thead>
+<tbody>
+<tr><td data-label="Use this"><div><code>__construct(private Foo $foo)</code></div></td><td data-label="Look-alike trap"><div>type before visibility, or <code>promote</code></div></td><td data-label="Why the trap fails"><div>Promotion order is visibility, optional <code>readonly</code>, type, name.</div></td></tr>
+<tr><td data-label="Use this"><div><code>private readonly string $id</code></div></td><td data-label="Look-alike trap"><div><code>const</code> / <code>static</code> / <code>final</code> on a parameter</div></td><td data-label="Why the trap fails"><div>Only <code>readonly</code> makes a promoted property write-once.</div></td></tr>
+<tr><td data-label="Use this"><div><code>string|int</code></div></td><td data-label="Look-alike trap"><div><code>string&amp;int</code></div></td><td data-label="Why the trap fails"><div><code>|</code> is union (either); <code>&amp;</code> is intersection (both, class types only).</div></td></tr>
+<tr><td data-label="Use this"><div><code>match</code></div></td><td data-label="Look-alike trap"><div><code>switch</code></div></td><td data-label="Why the trap fails"><div><code>match</code> compares strictly (<code>===</code>); <code>switch</code> compares loosely (<code>==</code>).</div></td></tr>
+<tr><td data-label="Use this"><div><code>$a?-&gt;b()</code></div></td><td data-label="Look-alike trap"><div><code>$a-&gt;b() ?? null</code></div></td><td data-label="Why the trap fails"><div>The call on null happens before <code>??</code>.</div></td></tr>
+<tr><td data-label="Use this"><div><code>f(name: $v)</code></div></td><td data-label="Look-alike trap"><div><code>f(name =&gt; $v)</code></div></td><td data-label="Why the trap fails"><div>Named arguments use a colon.</div></td></tr>
+<tr><td data-label="Use this"><div><code>src/Form/SettingsForm.php</code></div></td><td data-label="Look-alike trap"><div><code>src/Drupal/my_module/...</code></div></td><td data-label="Why the trap fails"><div>PSR-4 maps the prefix to <code>src/</code> and does not repeat it.</div></td></tr>
+<tr><td data-label="Use this"><div><code>ContainerInjectionInterface::create(ContainerInterface $container)</code></div></td><td data-label="Look-alike trap"><div>plugin <code>create()</code></div></td><td data-label="Why the trap fails"><div>Controllers and forms use this signature.</div></td></tr>
+<tr><td data-label="Use this"><div><code>ContainerFactoryPluginInterface::create($container, array $configuration, $plugin_id, $plugin_definition)</code></div></td><td data-label="Look-alike trap"><div>controller <code>create($container)</code></div></td><td data-label="Why the trap fails"><div>Plugins receive configuration, plugin ID and definition.</div></td></tr>
+<tr><td data-label="Use this"><div><code>arguments: [&#x27;@service.id&#x27;]</code></div></td><td data-label="Look-alike trap"><div><code>arguments: [&#x27;%param%&#x27;]</code></div></td><td data-label="Why the trap fails"><div><code>@</code> is a service; <code>%</code> is a parameter.</div></td></tr>
+<tr><td data-label="Use this"><div><code>tags: [{ name: event_subscriber }]</code></div></td><td data-label="Look-alike trap"><div><code>event_listener</code></div></td><td data-label="Why the trap fails"><div>The Drupal tag is <code>event_subscriber</code>.</div></td></tr>
+<tr><td data-label="Use this"><div><code>\Drupal::service(&#x27;entity_type.manager&#x27;)</code></div></td><td data-label="Look-alike trap"><div><code>entity_type_manager</code></div></td><td data-label="Why the trap fails"><div>Service IDs use dots. Prefer injection.</div></td></tr>
+<tr><td data-label="Use this"><div><code>#cache</code> <code>max-age</code></div></td><td data-label="Look-alike trap"><div><code>max_age</code></div></td><td data-label="Why the trap fails"><div>The render key uses a <strong>hyphen</strong>.</div></td></tr>
+<tr><td data-label="Use this"><div><code>Cache::PERMANENT</code> = <code>-1</code></div></td><td data-label="Look-alike trap"><div><code>0</code></div></td><td data-label="Why the trap fails"><div><code>-1</code> is permanent until invalidated; <code>0</code> is uncacheable.</div></td></tr>
+<tr><td data-label="Use this"><div><code>user.roles</code></div></td><td data-label="Look-alike trap"><div><code>user.permissions</code>, <code>url.path</code></div></td><td data-label="Why the trap fails"><div>Pick the narrowest context that matches what changes the output.</div></td></tr>
+<tr><td data-label="Use this"><div><code>#theme</code></div></td><td data-label="Look-alike trap"><div><code>#type</code></div></td><td data-label="Why the trap fails"><div><code>#theme</code> is a theme hook; <code>#type</code> is a render element.</div></td></tr>
+<tr><td data-label="Use this"><div><code>&#x27;#attached&#x27; =&gt; [&#x27;library&#x27; =&gt; [...]]</code></div></td><td data-label="Look-alike trap"><div><code>libraries</code></div></td><td data-label="Why the trap fails"><div>The key is singular <code>library</code>, and the value is a list.</div></td></tr>
+<tr><td data-label="Use this"><div><code>#lazy_builder</code></div></td><td data-label="Look-alike trap"><div><code>#pre_render</code></div></td><td data-label="Why the trap fails"><div>Lazy builders run later and support placeholders.</div></td></tr>
+<tr><td data-label="Use this"><div><code>-&gt;getStorage(&#x27;node&#x27;)</code></div></td><td data-label="Look-alike trap"><div><code>entityManager()</code></div></td><td data-label="Why the trap fails"><div><code>entityManager()</code> is gone; use the entity type manager.</div></td></tr>
+<tr><td data-label="Use this"><div><code>$item-&gt;entity</code></div></td><td data-label="Look-alike trap"><div><code>$item-&gt;target_id</code></div></td><td data-label="Why the trap fails"><div><code>entity</code> loads the object; <code>target_id</code> is the ID.</div></td></tr>
+<tr><td data-label="Use this"><div><code>$query-&gt;accessCheck(TRUE)</code></div></td><td data-label="Look-alike trap"><div>omitting it</div></td><td data-label="Why the trap fails"><div>Entity queries must state access checking explicitly.</div></td></tr>
+<tr><td data-label="Use this"><div><code>$form_state-&gt;getValue(&#x27;x&#x27;)</code></div></td><td data-label="Look-alike trap"><div><code>$form_state-&gt;get(&#x27;x&#x27;)</code></div></td><td data-label="Why the trap fails"><div><code>getValue()</code> reads submitted values; <code>get()</code> reads form state storage.</div></td></tr>
+<tr><td data-label="Use this"><div><code>$form_state-&gt;setErrorByName(&#x27;x&#x27;, $msg)</code></div></td><td data-label="Look-alike trap"><div><code>setError(&#x27;x&#x27;, $msg)</code></div></td><td data-label="Why the trap fails"><div><code>setError()</code> takes the element array, not the name.</div></td></tr>
+<tr><td data-label="Use this"><div><code>_form:</code></div></td><td data-label="Look-alike trap"><div><code>_controller:</code></div></td><td data-label="Why the trap fails"><div><code>_form</code> points to a form class.</div></td></tr>
+<tr><td data-label="Use this"><div><code>_permission:</code></div></td><td data-label="Look-alike trap"><div><code>_role:</code></div></td><td data-label="Why the trap fails"><div>Different access checks.</div></td></tr>
+<tr><td data-label="Use this"><div><code>_entity_access: &#x27;node.update&#x27;</code></div></td><td data-label="Look-alike trap"><div><code>&#x27;node.edit&#x27;</code></div></td><td data-label="Why the trap fails"><div>The access operation is <code>update</code>; <code>edit</code> is the entity form name.</div></td></tr>
+<tr><td data-label="Use this"><div><code>#[Block(id: &#x27;x&#x27;, ...)]</code></div></td><td data-label="Look-alike trap"><div><code>@Block(id = &quot;x&quot;)</code></div></td><td data-label="Why the trap fails"><div>Attributes use <code>#[]</code> and named arguments with a colon.</div></td></tr>
+<tr><td data-label="Use this"><div><code>getSubscribedEvents()</code></div></td><td data-label="Look-alike trap"><div><code>getEvents()</code></div></td><td data-label="Why the trap fails"><div>Event subscribers implement <code>getSubscribedEvents()</code>.</div></td></tr>
+</tbody>
+</table>
+<h2 id="section-3">3. Drupal 11 delta quick reference</h2>
+<table>
+<thead><tr><th scope="col">Topic</th><th scope="col">Drupal 11 fact</th></tr></thead>
+<tbody>
+<tr><td data-label="Topic"><div>PHP</div></td><td data-label="Drupal 11 fact"><div>Minimum <strong>PHP 8.3</strong>. PHP 8.1 and 8.2 are Drupal 10 only.</div></td></tr>
+<tr><td data-label="Topic"><div>Symfony</div></td><td data-label="Drupal 11 fact"><div>Drupal 11 uses <strong>Symfony 7</strong> (Drupal 10 used Symfony 6).</div></td></tr>
+<tr><td data-label="Topic"><div>Twig</div></td><td data-label="Drupal 11 fact"><div>Twig 3. The <code>spaceless</code> tag is gone; use <code>apply</code> or whitespace control.</div></td></tr>
+<tr><td data-label="Topic"><div>SDC</div></td><td data-label="Drupal 11 fact"><div>Single Directory Components are in core, stable since 10.3. Component IDs use <code>provider:component</code>.</div></td></tr>
+<tr><td data-label="Topic"><div>Recipes</div></td><td data-label="Drupal 11 fact"><div>A <code>recipe.yml</code> folder installs modules and applies configuration, including on an existing site. Not limited to install time like profiles.</div></td></tr>
+<tr><td data-label="Topic"><div>Access Policy API</div></td><td data-label="Drupal 11 fact"><div>Tagged services calculate permissions beyond roles and user 1. Added in 10.3.</div></td></tr>
+<tr><td data-label="Topic"><div>OOP hooks</div></td><td data-label="Drupal 11 fact"><div>Since <strong>11.1</strong>, hooks can be class methods marked <code>#[Hook(&#x27;name&#x27;)]</code>, typically in <code>src/Hook</code>. Procedural hooks still work.</div></td></tr>
+<tr><td data-label="Topic"><div>Plugins</div></td><td data-label="Drupal 11 fact"><div>PHP attributes are the current plugin definition style. All core plugin types support attributes as of 11.2. Annotations were not removed in 11.0.</div></td></tr>
+<tr><td data-label="Topic"><div>Workspaces</div></td><td data-label="Drupal 11 fact"><div>Stable since 10.3, in Drupal 11 core.</div></td></tr>
+<tr><td data-label="Topic"><div>Navigation</div></td><td data-label="Drupal 11 fact"><div>New admin navigation, experimental in 10.3.</div></td></tr>
+<tr><td data-label="Topic"><div>Removed deprecations</div></td><td data-label="Drupal 11 fact"><div>Example: <code>user_role_names()</code> (deprecated 10.2, removed 11.0) → <code>Role::loadMultiple()</code>. <code>EntityStorageInterface::loadRevision()</code> (deprecated 10.1, removed 11.0) → <code>RevisionableStorageInterface::loadRevision()</code>.</div></td></tr>
+<tr><td data-label="Topic"><div>jQuery</div></td><td data-label="Drupal 11 fact"><div>Drupal 11 ships jQuery 4 by default.</div></td></tr>
+</tbody>
+</table>
+<p>Check version-specific details against drupal.org change records before the exam; minor releases keep moving.</p>
+    <p class="back"><a href="../quiz/">Back to the practice quiz</a></p>
+  </main>
+</body>
+</html>

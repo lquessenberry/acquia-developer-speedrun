@@ -30,15 +30,15 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 10;
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   align-items: center;
   padding: 14px 22px;
   background: linear-gradient(to bottom, rgba(7, 17, 31, 0.96), rgba(7, 17, 31, 0.7) 70%, transparent);
 }
 
-.brand, .meta, .timer, .hint, .chrome a {
+.brand, .meta, .timer, .streak, .hint, .chrome a {
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
@@ -50,6 +50,8 @@ html, body {
 .chrome a { color: var(--blue-2); }
 
 .progress {
+  flex: 1 1 40px;
+  min-width: 40px;
   height: 6px;
   border-radius: 99px;
   background: var(--line);
@@ -213,7 +215,64 @@ button:disabled { opacity: 0.35; cursor: default; }
 .fail { color: var(--bad); }
 
 @media (max-width: 720px) {
-  .chrome { grid-template-columns: auto 1fr auto; }
-  .timer { display: none; }
+  .chrome { padding: 10px 16px; gap: 8px 12px; background: rgba(7, 17, 31, 0.97); }
+  .wrap { padding: 18px 16px 40px; }
   .grid.four { grid-template-columns: 1fr 1fr; }
+}
+
+.card.hard { border-color: rgba(240, 180, 41, 0.45); }
+.card.hard b { color: var(--gold); }
+.lede.small { font-size: 0.95rem; margin-top: -6px; }
+.lede a { color: var(--blue-2); }
+.qtimer { color: var(--gold); font-weight: 600; }
+.streak { color: var(--ok); }
+
+@media (max-width: 720px) {
+  .timer.qtimer { display: inline; }
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.review-cell {
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+}
+
+.review-cell.unanswered {
+  border-style: dashed;
+}
+
+.review-cell.flagged {
+  border-color: #d97706;
+}
+
+.review-cell span {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+[hidden] { display: none !important; }
+
+.wrap, .review-item, .choice, .card, .feedback, .notes {
+  overflow-wrap: break-word;
+}
+
+#qText { white-space: pre-wrap; }
+
+@media (max-width: 400px) {
+  .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  .hint { display: none; }
 }
