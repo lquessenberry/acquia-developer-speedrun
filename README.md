@@ -61,6 +61,14 @@ Five living-room trivia games on the exam bank (unofficial homages, not affiliat
 | Trivial Pursuit | 24-space board, four domain wedges, championship clue |
 | Anticipation | Spinner + colored track; the answer draws itself while you interrupt with A–D |
 
+### Mastery (spacing, readiness, XP)
+
+Cabinets only help if they get you to recall. The hub tracks that:
+
+- **Due today** brings items back after one day, then three days, then a week. An immediate rematch does not count as remembering it later.
+- **Readiness** stays hidden until 20 first unaided attempts and about 8% of the bank. It weights those first unseen attempts, delayed recall, and coverage. Letter-by-letter or other aided solves do not fill that first-attempt slot.
+- **XP and domain ranks** pay for first unaided hits (15), delayed recall (25), and recovering an old miss (40). Early rematches are 2 XP. Aided solves are 3 XP and do not advance the interval.
+
 ## Exam Domains
 - Fundamentals (HTML/CSS, JS, Git) — 10%
 - Site Building — 30%

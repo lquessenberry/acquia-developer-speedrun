@@ -123,19 +123,74 @@
   }
 
   function takeQuestion(filterFn) {
-    const pool = shuffle(bank.filter(function (q) {
+    const match = shuffle(bank.filter(function (q) {
       return !used.has(q.id) && (!filterFn || filterFn(q));
     }));
-    const q = pool[0] || shuffle(bank.filter(filterFn || function () { return true; }))[0];
+    const fallback = shuffle(bank.filter(filterFn || function () { return true; }));
+    const q = (window.AcquiaMastery.preferDue(match)[0]) || window.AcquiaMastery.preferDue(fallback)[0];
     if (q) used.add(q.id);
     return q;
   }
 
   function takePuzzle() {
-    const pool = shuffle(puzzles().filter(function (q) { return !used.has(q.id); }));
-    const q = pool[0] || shuffle(puzzles())[0];
+    const match = shuffle(puzzles().filter(function (q) { return !used.has(q.id); }));
+    const q = window.AcquiaMastery.preferDue(match)[0] || window.AcquiaMastery.preferDue(shuffle(puzzles()))[0];
     if (q) used.add(q.id);
     return q;
+  }
+
+  function noteAnswer(q, ok, extra) {
+    extra = extra || {};
+    if (!window.AcquiaMastery || !q) return null;
+    return window.AcquiaMastery.record(q, {
+      correct: ok,
+      aided: !!extra.aided,
+      game: extra.game
+    });
+  }
+
+  function fmtMastery(result) {
+    if (!result) return "";
+    return " " + result.label + (result.xp ? " +" + result.xp + " XP." : "");
+  }
+
+  function renderMastery() {
+    const dueEl = document.getElementById("dueCard");
+    const panel = document.getElementById("masteryPanel");
+    if (!dueEl || !panel || !window.AcquiaMastery || !bank.length) return;
+    const snap = window.AcquiaMastery.snapshot(bank);
+    const due = snap.due;
+    const goal = Math.min(10, due);
+    dueEl.innerHTML = due
+      ? '<p class="kicker">Due today</p><h2>Clear ' + goal + " review" + (goal === 1 ? "" : "s") +
+        "</h2><p>" + due + " question" + (due === 1 ? "" : "s") +
+        " came back after a day, three days, or a week. Immediate rematches do not move that schedule.</p>" +
+        '<button type="button" class="primary" id="dueStart">Start due reviews</button>'
+      : '<p class="kicker">Due today</p><h2>Nothing due</h2><p>Play a cabinet. First unaided answers come back tomorrow, then after three days, then after a week.</p>';
+    const startBtn = document.getElementById("dueStart");
+    if (startBtn) startBtn.addEventListener("click", function () {
+      openGame({
+        id: "due",
+        title: "Due today",
+        help: "Only items whose review window is open. Correct delayed recall pays XP and stretches the interval. Early rematches would not.",
+        hint: "Keys A–D. Aim to clear the set.",
+        start: startDueReviews
+      });
+    });
+    const st = snap.overall;
+    const readyLine = st.ready
+      ? Math.round(st.score) + "% exam readiness"
+      : "Readiness hidden until " + st.needFirst + " more first unaided attempt" + (st.needFirst === 1 ? "" : "s") +
+        " and " + Math.max(0, Math.ceil(st.pool * 0.08) - st.unaidedSeen) + " more unseen questions.";
+    const chips = DOMAINS.map(function (d) {
+      const block = snap.domains[d.id];
+      return '<span class="rank-chip" title="' + escapeHtml(d.label) + '"><i style="background:' + d.color +
+        '"></i>' + escapeHtml(d.short) + " · " + escapeHtml(block.rank.label) + "</span>";
+    }).join("");
+    panel.innerHTML = '<p class="kicker">Mastery</p><p class="xp-line"><strong>' + snap.xp +
+      " XP</strong> · " + escapeHtml(snap.overallRank.label) + "</p><p class=\"lede small\">" +
+      escapeHtml(readyLine) + "</p><div class=\"rank-row\">" + chips +
+      "</div><p class=\"lede small\">XP pays for first unaided hits, recovering old misses, and delayed recall. Volume rematches and letter-by-letter solves do not.</p>";
   }
 
   function maskPhrase(text, guessed) {
@@ -155,9 +210,10 @@
     if (unmount) { unmount(); unmount = null; }
     tableEl.hidden = true;
     hubEl.hidden = false;
-    hintEl.textContent = "Pick a cabinet. The classic quiz is still under Quiz.";
+    hintEl.textContent = "Due reviews first when you have them. Cabinets still work.";
     rootEl.innerHTML = "";
     hudEl.innerHTML = "";
+    renderMastery();
   }
 
   function openGame(game) {
@@ -230,10 +286,21 @@
     saveScore(gameId, score);
     rootEl.innerHTML = '<div class="clue-card"><p class="kicker">You win</p><h2>' +
       escapeHtml(title) + "</h2><p>" + escapeHtml(detail) + "</p><p class=\"lede\">Score " +
-      score + ". Best " + best(gameId) + '.</p><div class="actions">' +
+      score + ". Best " + best(gameId) + ". Mastery " +
+      (window.AcquiaMastery ? window.AcquiaMastery.load().xp : 0) + ' XP.</p><div class="actions">' +
       '<button type="button" class="primary" data-again>Play again</button>' +
       '<button type="button" data-hub>Arcade</button></div></div>';
     rootEl.querySelector("[data-again]").addEventListener("click", function () {
+      if (gameId === "due") {
+        openGame({
+          id: "due",
+          title: "Due today",
+          help: "Only items whose review window is open.",
+          hint: "Keys A–D.",
+          start: startDueReviews
+        });
+        return;
+      }
       const game = GAMES.find(function (g) { return g.id === gameId; });
       openGame(game);
     });
@@ -252,6 +319,59 @@
       row.appendChild(btn);
     });
     return row;
+  }
+
+  function startDueReviews(root) {
+    const due = shuffle(window.AcquiaMastery.dueQuestions(bank));
+    const goal = Math.min(10, due.length);
+    if (!goal) {
+      root.innerHTML = '<div class="clue-card"><p class="kicker">Due today</p><h2>Caught up</h2>' +
+        "<p>Nothing is in a review window. Play a cabinet to seed first unaided attempts.</p>" +
+        '<button type="button" class="primary" data-hub>Arcade</button></div>';
+      root.querySelector("[data-hub]").addEventListener("click", showHub);
+      return function () {};
+    }
+    const session = due.slice(0, goal);
+    const state = { i: 0, ok: 0 };
+    function showOne() {
+      if (state.i >= session.length) {
+        winScreen("Due reviews cleared", state.ok + " of " + session.length + " on time.", state.ok, "due");
+        return;
+      }
+      const q = session[state.i];
+      hud([
+        { label: "Due", value: (state.i + 1) + " / " + session.length },
+        { label: "Hit", value: state.ok },
+        { label: "XP", value: window.AcquiaMastery.load().xp }
+      ]);
+      root.innerHTML = "";
+      const card = document.createElement("div");
+      card.className = "clue-card";
+      card.innerHTML = '<p class="kicker">' + escapeHtml(domainById(q.domain).label) +
+        " · spaced review</p><h2>" + escapeHtml(q.question) + "</h2>";
+      card.appendChild(choiceButtons(q, function (key, btn, wrap) {
+        const ok = isCorrect(q, key);
+        lockChoices(wrap, q, key);
+        const mastered = noteAnswer(q, ok, { game: "due" });
+        if (ok) state.ok += 1;
+        const note = document.createElement("p");
+        note.className = "feedback " + (ok ? "pass" : "fail");
+        note.textContent = (ok ? (q.explanation || "Correct.") : ("Miss. " + correctText(q))) + fmtMastery(mastered);
+        card.appendChild(note);
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "primary";
+        next.textContent = state.i + 1 >= session.length ? "Finish" : "Next due";
+        next.addEventListener("click", function () {
+          state.i += 1;
+          showOne();
+        });
+        card.appendChild(next);
+      }));
+      root.appendChild(card);
+    }
+    showOne();
+    return function () {};
   }
 
   /* ——— Jeopardy ——— */
@@ -329,10 +449,11 @@
         const ok = isCorrect(q, key);
         lockChoices(wrap, q, key);
         state.score += ok ? value : -value;
+        const mastered = noteAnswer(q, ok, { game: "jeopardy" });
         const note = document.createElement("p");
         note.className = "feedback " + (ok ? "pass" : "fail");
         note.textContent = (ok ? "Correct. +" : "Miss. ") + (ok ? value : "-" + value) +
-          ". " + (q.explanation || correctText(q));
+          ". " + (q.explanation || correctText(q)) + fmtMastery(mastered);
         card.appendChild(note);
         const next = document.createElement("button");
         next.type = "button";
@@ -362,6 +483,7 @@
         const ok = isCorrect(q, key);
         lockChoices(wrap, q, key);
         state.score += ok ? wager : -wager;
+        noteAnswer(q, ok, { game: "jeopardy" });
         winScreen(ok ? "Final locked in" : "Final missed",
           ok ? "You took the last clue." : "The last clue got away.",
           state.score, "jeopardy");
@@ -503,6 +625,9 @@
       if (state.solved) return;
       state.solved = true;
       if (ok) state.score += 500;
+      const unique = lettersIn(phrase).length || 1;
+      const got = lettersIn(phrase).filter(function (ch) { return state.guessed[ch]; }).length;
+      noteAnswer(q, ok, { aided: ok && got > 2, game: "wheel" });
       winScreen("Puzzle solved", phrase, state.score, "wheel");
     }
 
@@ -559,8 +684,10 @@
       root.querySelector("#hangKeys").appendChild(keys);
       if (won) {
         const score = Math.max(0, (state.max - state.misses) * 200);
+        noteAnswer(q, true, { aided: true, game: "hangman" });
         winScreen("Word saved", phrase, score, "hangman");
       } else if (state.misses >= state.max) {
+        noteAnswer(q, false, { aided: false, game: "hangman" });
         saveScore("hangman", 0);
         root.insertAdjacentHTML("beforeend", '<div class="clue-card"><p class="fail">Out of rope. The phrase was ' +
           escapeHtml(phrase) + '.</p><div class="actions"><button class="primary" data-again>Again</button>' +
@@ -690,9 +817,10 @@
           state.score += 100;
           if (hq) state.wedges[dom.id] = true;
         }
+        const mastered = noteAnswer(q, ok, { game: "pursuit" });
         const note = document.createElement("p");
         note.className = ok ? "pass" : "fail";
-        note.textContent = ok ? (q.explanation || "Correct.") : ("Miss. " + correctText(q));
+        note.textContent = (ok ? (q.explanation || "Correct.") : ("Miss. " + correctText(q))) + fmtMastery(mastered);
         card.appendChild(note);
         if (ok && Object.keys(state.wedges).length === 4) {
           championship();
@@ -717,6 +845,7 @@
       card.appendChild(choiceButtons(q, function (key, btn, wrap) {
         const ok = isCorrect(q, key);
         lockChoices(wrap, q, key);
+        noteAnswer(q, ok, { game: "pursuit" });
         if (ok) {
           state.score += 400;
           winScreen("Pie complete", "Four wedges and the championship clue.", state.score, "pursuit");
@@ -868,6 +997,8 @@
           t.classList.add("lit");
         });
         const elapsed = (Date.now() - started) / 1000;
+        const aided = revealed > Math.max(2, order.length * 0.4);
+        const mastered = noteAnswer(q, ok, { aided: aided, game: "anticipation" });
         if (ok) {
           const bonus = Math.max(50, Math.round(1200 - elapsed * 80));
           state.score += bonus;
@@ -875,9 +1006,9 @@
         }
         const note = document.createElement("p");
         note.className = ok ? "pass" : "fail";
-        note.textContent = ok
+        note.textContent = (ok
           ? ("Interrupt! +" + Math.max(50, Math.round(1200 - elapsed * 80)) + "  " + (q.explanation || ""))
-          : ("The drawing finished without you. " + answer);
+          : ("The drawing finished without you. " + answer)) + fmtMastery(mastered);
         root.querySelector(".clue-card").appendChild(note);
         if (ok && Object.keys(state.tokens).length === 4) {
           const go = document.createElement("button");
@@ -951,7 +1082,18 @@
     .then(function (doc) {
       bank = doc.questions || [];
       meta.textContent = bank.length + " questions · " + puzzles().length + " phrases";
+      renderMastery();
       const auto = new URLSearchParams(location.search).get("autotest");
+      if (auto === "due") {
+        openGame({
+          id: "due",
+          title: "Due today",
+          help: "Only items whose review window is open.",
+          hint: "Keys A–D.",
+          start: startDueReviews
+        });
+        return;
+      }
       const game = GAMES.find(function (g) { return g.id === auto; });
       if (game) openGame(game);
     })

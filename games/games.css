@@ -6,6 +6,51 @@
     var(--bg);
 }
 
+.due-card, .mastery-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+
+.due-card {
+  border-color: rgba(240, 180, 41, 0.45);
+}
+
+.due-card h2, .mastery-panel h2 { margin: 0 0 8px; }
+
+.xp-line { margin: 0 0 8px; font-size: 1.15rem; }
+.xp-line strong { color: var(--gold); }
+
+.rank-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.rank-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.rank-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
 .arcade-wrap { max-width: 1100px; }
 .arcade-wrap h1 { font-size: clamp(2.1rem, 6vw, 3.8rem); }
 
