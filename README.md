@@ -4,6 +4,8 @@ Progressive project-based preparation for the **Acquia Certified Developer** exa
 
 Build a real **Community Events Portal** with Drupal 11 + DDEV while practicing the exact scenario-style skills the exam tests.
 
+**[Open the Systems Lab](https://lquessenberry.github.io/acquia-developer-speedrun/lab/)** — 10 playable Drupal 11 simulation labs (46 levels) with real rule engines for caching, access, Twig suggestions, content modeling, `drush deploy`, on-call triage, Views, DI/hooks, security, and storage.
+
 **[Open the study arcade](https://lquessenberry.github.io/acquia-developer-speedrun/games/)** — Jeopardy, Wheel of Fortune, Hangman, Trivial Pursuit, and an Anticipation-style board, all using the same question bank.
 
 **[Open the interactive slideshow](https://lquessenberry.github.io/acquia-developer-speedrun/slides/)** — keyboard navigation, domain quizzes, copyable DDEV commands, and a checklist that saves in your browser.
@@ -48,6 +50,26 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000/games/ for the arcade, or http://localhost:8000/quiz/ for the classic quiz.
+
+
+## Systems Lab
+
+Ten playable Drupal 11 simulation games (`/lab/`, 46 data-driven levels) where every level runs **Brief → Build → Predict → Run → Debrief**, blocks brute-force retries with failure diagnosis, and ends with an unseen exam-style check using its own namespaced mastery store (`acquia-systems-lab-mastery`):
+
+| Lab | Domain | Levels | What you simulate |
+| --- | --- | --- | --- |
+| Cache Lab | Back End (35%) | 5 | Cache tags, contexts, max-age, bubbling, invalidation, hit rate |
+| Access Gate | Back End (35%) | 5 | Permissions + `hook_entity_access` `orIf`/`andIf` (`forbidden > allowed > neutral`) |
+| Template Target | Front End (25%) | 5 | Drupal 11 core Twig theme suggestion specificity matching |
+| Model Works | Site Building (30%) | 5 | Bundles, entity references, Media, Taxonomy, View Modes & cardinality |
+| Release Train | Back End (35%) | 5 | `drush deploy` order (`updatedb → config:import → cache:rebuild → deploy:hook`) & failure logs |
+| On-Call | Mixed / Back End | 5 | Production incident triage where Xdebug reveals clues & `drush cr` only masks missing tags |
+| Views Query Bench | Site Building (30%) | 4 | Relationships (LEFT vs INNER JOIN), contextual filters & Distinct deduplication |
+| Service Wire | Back End (35%) | 4 | `*.services.yml` DI, `autowire`, EventSubscriber priorities & Drupal 11 `#[Hook]` ordering |
+| Security Shield | Front End / Back End | 4 | Live XSS, SQLi & CSRF payload harness against Twig, Database API, `t()`, and `_csrf_token` |
+| Storage Router | Fundamentals (10%) / Site Building | 4 | Config vs State vs Content vs TempStore vs Cache, Recipes, Git & CSS specificity |
+
+Design gallery, mockups, and architecture notes live in [`docs/design/systems-lab/`](docs/design/systems-lab/DESIGN.md). Run the automated engine test suite with `node lab/test-engines.mjs`.
 
 ## Study arcade
 
