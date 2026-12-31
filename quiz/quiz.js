@@ -453,6 +453,20 @@
       }
     },
     {
+      title: "Original Drupal 11 deltas (60)",
+      detail: "Original D11-only mock: PHP 8.3, Symfony 7, recipes, SDC, attributes, OO hooks. Study mode.",
+      run: function () {
+        startSession(tagPool("drupal11-delta"), { title: "Original Drupal 11 deltas" });
+      }
+    },
+    {
+      title: "Original Drupal 11 deltas exam (60)",
+      detail: "Same 60 original D11 items, exam mode, 90-minute timer, blueprint mix 6/18/15/21.",
+      run: function () {
+        startSession(tagPool("drupal11-delta"), { title: "Original Drupal 11 deltas exam", examMode: true, timer: true });
+      }
+    },
+    {
       title: "Drupal 11 caveats",
       detail: "Items with notes or the drupal11-caveat tag.",
       run: function () {

@@ -16829,6 +16829,2406 @@
         "security"
       ],
       "attempts": []
+    },
+    {
+      "id": "int-165",
+      "level": "intermediate",
+      "domain": "web-fundamentals",
+      "question": "What is the minimum PHP version Drupal 11 core supports?",
+      "options": [
+        {
+          "key": "A",
+          "text": "PHP 8.1"
+        },
+        {
+          "key": "B",
+          "text": "PHP 8.2"
+        },
+        {
+          "key": "C",
+          "text": "PHP 8.3"
+        },
+        {
+          "key": "D",
+          "text": "PHP 8.4"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi_select": false,
+      "explanation": "Drupal 11.0 requires PHP 8.3. PHP 8.1 and 8.2 are not supported. Later 11.x minors can raise the floor when PHP itself drops a version.",
+      "notes": "Originally studied as int-098.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/about/core/blog/drupal-110-will-require-php-83-and-mysql-80",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-166",
+      "level": "intermediate",
+      "domain": "web-fundamentals",
+      "question": "Which Symfony major version does Drupal 11 core depend on?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Symfony 4 LTS"
+        },
+        {
+          "key": "B",
+          "text": "Symfony 5"
+        },
+        {
+          "key": "C",
+          "text": "Symfony 6.4 LTS only"
+        },
+        {
+          "key": "D",
+          "text": "Symfony 7"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "multi_select": false,
+      "explanation": "Drupal 11 ships on Symfony 7 components (HttpFoundation, Routing, DependencyInjection, EventDispatcher, and related packages).",
+      "notes": "Originally studied as int-099.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/about/core/blog/drupal-110-will-require-php-83-and-mysql-80",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-167",
+      "level": "intermediate",
+      "domain": "web-fundamentals",
+      "question": "What is the minimum Composer version Drupal 11 requires?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Composer 1.10"
+        },
+        {
+          "key": "B",
+          "text": "Composer 2.0"
+        },
+        {
+          "key": "C",
+          "text": "Composer 2.7"
+        },
+        {
+          "key": "D",
+          "text": "Composer is optional for Drupal 11"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi_select": false,
+      "explanation": "Drupal 11 requires Composer 2.7 or newer (the same floor Drupal 10.2 adopted for the Composer security fix).",
+      "notes": "Originally studied as int-100.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/about/core/blog/drupal-110-will-require-php-83-and-mysql-80",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-168",
+      "level": "intermediate",
+      "domain": "web-fundamentals",
+      "question": "Which database floor is correct for Drupal 11 core?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MySQL 5.7, MariaDB 10.3, PostgreSQL 12, SQLite 3.26"
+        },
+        {
+          "key": "B",
+          "text": "MySQL 8.0, MariaDB 10.6, PostgreSQL 16, SQLite 3.45"
+        },
+        {
+          "key": "C",
+          "text": "MySQL 8.4 only; MariaDB and PostgreSQL are contrib drivers"
+        },
+        {
+          "key": "D",
+          "text": "Any PDO database; Drupal 11 dropped version floors"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Official D11 database requirements: MySQL/Percona 8.0, MariaDB 10.6, PostgreSQL 16, SQLite 3.45. MySQL 5.7 is not a core driver.",
+      "notes": "Originally studied as int-101.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/node/3444548",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-169",
+      "level": "intermediate",
+      "domain": "web-fundamentals",
+      "question": "A Drupal 11 site uses Git. Which statement matches core practice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Commit the vendor directory and omit composer.lock so each clone resolves latest tags"
+        },
+        {
+          "key": "B",
+          "text": "Commit composer.lock and omit vendor; Composer install reproduces the lockfile"
+        },
+        {
+          "key": "C",
+          "text": "Commit neither composer.json nor composer.lock; Drupal 11 generates both on install"
+        },
+        {
+          "key": "D",
+          "text": "Commit only composer.json hashes in settings.php; Git ignores Composer files"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Drupal 11 is a Composer project. vendor/ is generated. composer.lock is committed so deploys and teammates install the same package versions.",
+      "notes": "Originally studied as int-102.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/using-composer/manage-dependencies",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-170",
+      "level": "intermediate",
+      "domain": "web-fundamentals",
+      "question": "Which HTTP cache header pair does Drupal 11 use when page caching is on for anonymous traffic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Expires: 0 and Pragma: no-cache on every HTML response"
+        },
+        {
+          "key": "B",
+          "text": "Cache-Control with a max-age derived from the render cache metadata, plus validators such as ETag when applicable"
+        },
+        {
+          "key": "C",
+          "text": "Surrogate-Control only; browsers must revalidate on every click"
+        },
+        {
+          "key": "D",
+          "text": "X-Drupal-Cache: HIT is the only header; Cache-Control is stripped"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Drupal bubbleable cache metadata (max-age, contexts, tags) becomes Cache-Control and related headers. Internal page cache and Dynamic Page Cache both honor that metadata.",
+      "notes": "Originally studied as int-103.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/cache-api",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-171",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "In Drupal 11, what is a Recipe?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A Composer extra that replaces the Drupal project template"
+        },
+        {
+          "key": "B",
+          "text": "A composable package of modules, config, and content setup applied to an existing site"
+        },
+        {
+          "key": "C",
+          "text": "A replacement for config/sync that stores only field storage"
+        },
+        {
+          "key": "D",
+          "text": "A Drush alias for a multisite folder"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Recipes apply modules, config, and related setup onto a site and can be stacked. They are not a replacement for Composer or for config export.",
+      "notes": "Originally studied as int-104.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/extending-drupal/drupal-recipes",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-172",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Which command applies a Drupal 11 core recipe from the web root?",
+      "options": [
+        {
+          "key": "A",
+          "text": "drush en recipe --name=editorial_workflow"
+        },
+        {
+          "key": "B",
+          "text": "php core/scripts/drupal recipe recipes/core/editorial_workflow"
+        },
+        {
+          "key": "C",
+          "text": "composer require drupal/recipe-editorial"
+        },
+        {
+          "key": "D",
+          "text": "drush config:import --recipe"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "The core CLI is `php core/scripts/drupal recipe <path>`. Drush also gained recipe commands in later releases, but the core script is the documented built-in.",
+      "notes": "Originally studied as int-105.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/extending-drupal/drupal-recipes",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-173",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Which editor ships in Drupal 11 core for formatted text?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CKEditor 4 with the ckeditor module"
+        },
+        {
+          "key": "B",
+          "text": "CKEditor 5 via the ckeditor5 module; CKEditor 4 is not in core"
+        },
+        {
+          "key": "C",
+          "text": "TinyMCE, because CKEditor left core in 11.0"
+        },
+        {
+          "key": "D",
+          "text": "Plain textarea only; WYSIWYG is contrib"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Drupal 10 already moved to CKEditor 5. Drupal 11 core has CKEditor 5. The old ckeditor (v4) module is not in core.",
+      "notes": "Originally studied as int-106.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/core-modules-and-themes/core-modules/ckeditor-5-module",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-174",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "A custom module must run on Drupal 11. What belongs in mymodule.info.yml?",
+      "options": [
+        {
+          "key": "A",
+          "text": "core: 11.x"
+        },
+        {
+          "key": "B",
+          "text": "core_version_requirement: ^11"
+        },
+        {
+          "key": "C",
+          "text": "core_version_requirement: ^8 || ^9"
+        },
+        {
+          "key": "D",
+          "text": "datestamp: 11"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "`core:` was removed years ago. Drupal 11 extensions declare `core_version_requirement: ^11` (or a range that includes 11, such as `^10 || ^11`).",
+      "notes": "Originally studied as int-107.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/node/3070687",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-175",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Which pair is the Drupal 11 core default theme / administration theme?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bartik and Seven"
+        },
+        {
+          "key": "B",
+          "text": "Olivero and Claro"
+        },
+        {
+          "key": "C",
+          "text": "Stark and Claro"
+        },
+        {
+          "key": "D",
+          "text": "Olivero and Gin"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Olivero is the default front-end theme. Claro is the default administration theme. Gin is contrib. Bartik and Seven are gone from core.",
+      "notes": "Originally studied as int-108.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/core-modules-and-themes/core-themes",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-176",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "You export configuration on Drupal 11. Where does core write the YAML by default?",
+      "options": [
+        {
+          "key": "A",
+          "text": "sites/default/files/config_XYZ/sync"
+        },
+        {
+          "key": "B",
+          "text": "The directory in $settings['config_sync_directory'] (commonly ../config/sync outside the web root)"
+        },
+        {
+          "key": "C",
+          "text": "core/config/sync"
+        },
+        {
+          "key": "D",
+          "text": "A config content entity in the database only; YAML is never written"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Config export uses the sync directory from settings.php. Project templates put that directory outside the docroot.",
+      "notes": "Originally studied as int-109.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/administering-a-drupal-site/configuration-management",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-177",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "A View lists Article nodes. You need the author's name from the user entity. What do you add?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A filter on uid = 1"
+        },
+        {
+          "key": "B",
+          "text": "A relationship from Content to Content author, then a User: Name field"
+        },
+        {
+          "key": "C",
+          "text": "A contextual filter on nid"
+        },
+        {
+          "key": "D",
+          "text": "A header Global: Text area with {{ author }}"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Views gets fields from a related entity through a relationship. Author name lives on the user entity, not on the node base table.",
+      "notes": "Originally studied as int-110.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/user_guide/en/views-chapter.html",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-178",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Which Drupal 11 core feature lets editors place blocks per content item in a layout?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Panelizer"
+        },
+        {
+          "key": "B",
+          "text": "Layout Builder on the content type display"
+        },
+        {
+          "key": "C",
+          "text": "Display Suite only"
+        },
+        {
+          "key": "D",
+          "text": "Field Layout module in core"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Layout Builder is core. Field Layout was removed from core. Panelizer and Display Suite are contrib.",
+      "notes": "Originally studied as int-111.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/core-modules-and-themes/core-modules/layout-builder-module",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-179",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "You need image, video, and remote video with reusable items. What do you enable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The File field only, with alt text"
+        },
+        {
+          "key": "B",
+          "text": "Media and Media Library, plus media types"
+        },
+        {
+          "key": "C",
+          "text": "IMCE"
+        },
+        {
+          "key": "D",
+          "text": "Aggregator"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Media (and usually Media Library) is the Drupal 11 way to reuse files and remote video. Aggregator is not in core.",
+      "notes": "Originally studied as int-112.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/core-modules-and-themes/core-modules/media-module",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-180",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Content Moderation on Drupal 11 requires which core module pair?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Book and Forum"
+        },
+        {
+          "key": "B",
+          "text": "Workflows and Content Moderation"
+        },
+        {
+          "key": "C",
+          "text": "Workspaces and Ban"
+        },
+        {
+          "key": "D",
+          "text": "JSON:API and Serialization"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Content Moderation sits on the Workflows module. Editorial states (Draft/Published/Archived) are workflow states, not Book or Forum.",
+      "notes": "Originally studied as int-113.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/core-modules-and-themes/core-modules/content-moderation-module",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-181",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Which statement about Drupal 11 install profiles vs recipes is accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Profiles still run only at site install; recipes can be applied later and composed"
+        },
+        {
+          "key": "B",
+          "text": "Recipes replace profiles and Drupal 11 cannot use an install profile"
+        },
+        {
+          "key": "C",
+          "text": "Profiles and recipes are aliases for config/sync"
+        },
+        {
+          "key": "D",
+          "text": "A recipe can only be applied during `drush site:install`"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "Install profiles still exist for first install. Recipes are meant to be applied on existing sites and stacked. They do not delete profiles.",
+      "notes": "Originally studied as int-114.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/extending-drupal/drupal-recipes",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-182",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "A Drupal 11 status report says the site is on PHP 8.2. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Drupal 11 runs with a deprecation warning only"
+        },
+        {
+          "key": "B",
+          "text": "Core requirements fail; Drupal 11 needs PHP 8.3+"
+        },
+        {
+          "key": "C",
+          "text": "Only Drush fails; the web runtime can stay on 8.2"
+        },
+        {
+          "key": "D",
+          "text": "PHP 8.2 is the recommended production version"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "PHP 8.3 is a hard minimum for Drupal 11. The status report / installer will reject 8.2.",
+      "notes": "Originally studied as int-115.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/about/core/blog/drupal-110-will-require-php-83-and-mysql-80",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-183",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "JSON:API in Drupal 11 core is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Contrib only; enable restui to get it"
+        },
+        {
+          "key": "B",
+          "text": "A core module that exposes entities at /jsonapi with access checks"
+        },
+        {
+          "key": "C",
+          "text": "Replaced by GraphQL in core"
+        },
+        {
+          "key": "D",
+          "text": "Disabled permanently because HAL was removed"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "jsonapi is a core module. HAL left core earlier. GraphQL remains contrib. Access follows entity access.",
+      "notes": "Originally studied as int-116.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-184",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "You must keep a Drupal 11 module compatible with Drupal 10 as well. Which core_version_requirement is valid?",
+      "options": [
+        {
+          "key": "A",
+          "text": "core: 8.x"
+        },
+        {
+          "key": "B",
+          "text": "core_version_requirement: ^10 || ^11"
+        },
+        {
+          "key": "C",
+          "text": "core_version_requirement: 10.11"
+        },
+        {
+          "key": "D",
+          "text": "php: 8.3 in info.yml instead of a core constraint"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "The constraint language is Composer-style. `^10 || ^11` is the usual dual-version declaration.",
+      "notes": "Originally studied as int-117.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/node/3070687",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-185",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Anonymous page cache and Dynamic Page Cache in Drupal 11:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Are mutually exclusive; enabling one uninstalls the other"
+        },
+        {
+          "key": "B",
+          "text": "Internal Page Cache stores full pages for anonymous users; Dynamic Page Cache caches renderable variants for all users using cache contexts"
+        },
+        {
+          "key": "C",
+          "text": "Dynamic Page Cache only works with Layout Builder"
+        },
+        {
+          "key": "D",
+          "text": "Both require Redis; they do nothing with the database cache backend"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "That split is still the Drupal 11 model. They use the cache API (tags/contexts/max-age) and work with the default database backend.",
+      "notes": "Originally studied as int-118.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/cache-api",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-186",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Pathauto on a Drupal 11 site is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "A core module under core/modules/pathauto"
+        },
+        {
+          "key": "B",
+          "text": "A contributed module; core only ships Path (URL aliases)"
+        },
+        {
+          "key": "C",
+          "text": "Replaced by Recipes, which write aliases automatically"
+        },
+        {
+          "key": "D",
+          "text": "Unnecessary because Olivero generates aliases"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Core Path stores aliases. Patterned aliases (Pathauto) remain contrib.",
+      "notes": "Originally studied as int-119.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/project/pathauto",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-187",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "You change a content type's Manage display teaser and nothing changes on the listing. What is the usual cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Twig debug is off"
+        },
+        {
+          "key": "B",
+          "text": "The View or formatter is using a different view mode than Teaser"
+        },
+        {
+          "key": "C",
+          "text": "Claro ignores view modes"
+        },
+        {
+          "key": "D",
+          "text": "Drupal 11 removed view modes"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Listings use whatever view mode the View/formatter is configured for (often Teaser, sometimes Default or a custom mode). Manage display only affects that mode.",
+      "notes": "Originally studied as int-120.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/user_guide/en/structure-view-modes.html",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-188",
+      "level": "intermediate",
+      "domain": "site-building",
+      "question": "Drupal 11 configuration import requires matching site UUID. Where is that UUID stored?",
+      "options": [
+        {
+          "key": "A",
+          "text": "composer.json extra.drupal.uuid"
+        },
+        {
+          "key": "B",
+          "text": "system.site uuid in config, set at install; a foreign dump will not import until UUIDs match"
+        },
+        {
+          "key": "C",
+          "text": "settings.php $databases['default']['default']['uuid']"
+        },
+        {
+          "key": "D",
+          "text": "The Olivero libraries.yml"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Config sync is site-specific. system.site uuid must match; otherwise `drush cim` refuses the dump.",
+      "notes": "Originally studied as int-121.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/administering-a-drupal-site/configuration-management",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-189",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "A Drupal 11 Single Directory Component lives where by convention?",
+      "options": [
+        {
+          "key": "A",
+          "text": "templates/components/card/card.twig plus card.component.yml in that same directory"
+        },
+        {
+          "key": "B",
+          "text": "Only in themes/custom/mytheme/card.html.twig at the theme root"
+        },
+        {
+          "key": "C",
+          "text": "In core/assets/vendor/sdc"
+        },
+        {
+          "key": "D",
+          "text": "In a .theme file as hook_sdc()"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "SDC keeps the Twig template, YAML metadata, and optional CSS/JS together in one directory. The metadata file is *.component.yml.",
+      "notes": "Originally studied as int-122.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-190",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "In an SDC *.component.yml, props vs slots means:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Props are regions in html.html.twig; slots are blocks"
+        },
+        {
+          "key": "B",
+          "text": "Props are typed data passed into the component; slots are nested content/renderables"
+        },
+        {
+          "key": "C",
+          "text": "Props are PHP attributes; slots are annotations"
+        },
+        {
+          "key": "D",
+          "text": "They are aliases; Drupal 11 treats them the same"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "SDC props are JSON-schema-typed inputs. Slots are named holes for child content, similar to Twig blocks.",
+      "notes": "Originally studied as int-123.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-191",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "How do you generate a Drupal 11 starterkit theme?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Copy Bartik and rename it"
+        },
+        {
+          "key": "B",
+          "text": "php core/scripts/drupal generate-theme mytheme --starterkit=starterkit_theme"
+        },
+        {
+          "key": "C",
+          "text": "drush generate theme --base=seven"
+        },
+        {
+          "key": "D",
+          "text": "composer create-project drupal/olivero-subtheme"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Core's generate-theme command copies the Starterkit theme. Bartik/Seven are not in Drupal 11 core.",
+      "notes": "Originally studied as int-124.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/using-the-starterkit-theme-generator",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-192",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "A Drupal 11 theme should attach a library. Which Twig call is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "{{ drupal_add_css('css/style.css') }}"
+        },
+        {
+          "key": "B",
+          "text": "{{ attach_library('mytheme/global') }}"
+        },
+        {
+          "key": "C",
+          "text": "{{ libraries_load('mytheme.global') }}"
+        },
+        {
+          "key": "D",
+          "text": "{% include libraries.yml %}"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "`attach_library('extension/library')` is the Twig API. CSS/JS are declared in *.libraries.yml, not included as YAML.",
+      "notes": "Originally studied as int-125.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/adding-assets-css-js-to-a-drupal-theme-via-librariesyml",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-193",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "Which template name renders an Article node in teaser view mode?",
+      "options": [
+        {
+          "key": "A",
+          "text": "node--article--teaser.html.twig"
+        },
+        {
+          "key": "B",
+          "text": "article-teaser.html.twig"
+        },
+        {
+          "key": "C",
+          "text": "node--teaser--article.html.twig"
+        },
+        {
+          "key": "D",
+          "text": "page--node--article.html.twig"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "Theme hook suggestions for nodes are node--{bundle}--{view_mode}.html.twig. page-- templates wrap the page, not the entity.",
+      "notes": "Originally studied as int-126.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/twig-in-drupal/twig-template-naming-conventions",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-194",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "You print an unsanitized admin-only string in Twig. Which filter skips auto-escape?",
+      "options": [
+        {
+          "key": "A",
+          "text": "|escape"
+        },
+        {
+          "key": "B",
+          "text": "|raw"
+        },
+        {
+          "key": "C",
+          "text": "|t"
+        },
+        {
+          "key": "D",
+          "text": "|safe_join"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "`|raw` marks markup as safe. Use it only for trusted markup. `|escape` is the opposite. `|t` translates and still escapes placeholders correctly.",
+      "notes": "Originally studied as int-127.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/twig-in-drupal/filters-modify-variables-in-twig-templates",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-195",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "Drupal 11 core JavaScript still uses Drupal.behaviors because:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Behaviors re-attach after AJAX / BigPipe replacements; a one-shot jQuery ready handler will miss later HTML"
+        },
+        {
+          "key": "B",
+          "text": "Drupal 11 removed jQuery, so behaviors replace it"
+        },
+        {
+          "key": "C",
+          "text": "Behaviors are required only for SDC"
+        },
+        {
+          "key": "D",
+          "text": "Olivero forbids document.addEventListener"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "behaviors.attach(context, settings) runs on the original document and on new fragments. Drupal 11 still ships jQuery 4; behaviors are not a jQuery replacement.",
+      "notes": "Originally studied as int-128.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/javascript-api/javascript-api-overview",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-196",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "Which jQuery major version does Drupal 11 core ship?",
+      "options": [
+        {
+          "key": "A",
+          "text": "jQuery 1.12 for IE"
+        },
+        {
+          "key": "B",
+          "text": "jQuery 3"
+        },
+        {
+          "key": "C",
+          "text": "jQuery 4"
+        },
+        {
+          "key": "D",
+          "text": "None; Drupal 11 removed jQuery"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi_select": false,
+      "explanation": "Drupal 11 updated core to jQuery 4. jQuery is still present; jQuery UI widgets are not a core given.",
+      "notes": "Originally studied as int-129.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/about/core/blog/drupal-110-will-require-php-83-and-mysql-80",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-197",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "A preprocess function in mytheme.theme should alter Article teasers. Which hook name is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "mytheme_preprocess_page__article()"
+        },
+        {
+          "key": "B",
+          "text": "mytheme_preprocess_node(&$variables) and then check bundle/view_mode"
+        },
+        {
+          "key": "C",
+          "text": "mytheme_node_article_teaser_alter()"
+        },
+        {
+          "key": "D",
+          "text": "hook_node_view_alter in the .theme file only for teasers"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Themes implement preprocess_HOOK. For nodes that is preprocess_node. You branch on $variables['node'] and view_mode. hook_node_view_alter belongs in a module.",
+      "notes": "Originally studied as int-130.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/preprocessors-and-theme-functions",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-198",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "libraries.yml in a Drupal 11 theme should list CSS under which SMACSS-ish key for sitewide layout?",
+      "options": [
+        {
+          "key": "A",
+          "text": "css/base"
+        },
+        {
+          "key": "B",
+          "text": "css/layout or css/theme/component as appropriate; core still uses those categories"
+        },
+        {
+          "key": "C",
+          "text": "css/vendor only"
+        },
+        {
+          "key": "D",
+          "text": "js/build because Drupal 11 CSS is compiled from JS"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Asset libraries still use css.base / css.layout / css.component / css.theme / css.state. Drupal 11 did not replace that with a JS-only pipeline.",
+      "notes": "Originally studied as int-131.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/adding-assets-css-js-to-a-drupal-theme-via-librariesyml",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-199",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "Twig debugging on Drupal 11 is enabled by:",
+      "options": [
+        {
+          "key": "A",
+          "text": "$config['system.logging']['error_level'] = 'verbose' only"
+        },
+        {
+          "key": "B",
+          "text": "development.services.yml plus twig.config debug/auto_reload/cache in settings.local.php"
+        },
+        {
+          "key": "C",
+          "text": "A checkbox on Olivero's theme settings"
+        },
+        {
+          "key": "D",
+          "text": "Always on in Drupal 11; it cannot be disabled"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "The standard local-dev path is copying example.settings.local.php, enabling development.services.yml, and setting twig.config debug parameters.",
+      "notes": "Originally studied as int-132.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/developing-drupal/debugging-site-problems/debugging-twig-templates",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-200",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "A cache context of url.query_args:page on a render array means:",
+      "options": [
+        {
+          "key": "A",
+          "text": "The markup is the same for every query string"
+        },
+        {
+          "key": "B",
+          "text": "Drupal stores cache variants per value of the page query argument"
+        },
+        {
+          "key": "C",
+          "text": "The page will never cache"
+        },
+        {
+          "key": "D",
+          "text": "Only anonymous users see the block"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Cache contexts create variants. url.query_args:page varies by that argument. max-age 0 would disable caching; a context does not.",
+      "notes": "Originally studied as int-133.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/cache-api",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-201",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "You sub-theme Olivero on Drupal 11. base theme in mytheme.info.yml should be:",
+      "options": [
+        {
+          "key": "A",
+          "text": "bartik"
+        },
+        {
+          "key": "B",
+          "text": "olivero"
+        },
+        {
+          "key": "C",
+          "text": "starterkit_theme"
+        },
+        {
+          "key": "D",
+          "text": "stable9 is forbidden as a base"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Set `base theme: olivero`. Starterkit is for generate-theme copies, not as a runtime base unless you generated from it. stable9 still exists as a base for many custom themes.",
+      "notes": "Originally studied as int-134.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/creating-sub-themes",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-202",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "Which file defines Drupal 11 theme breakpoint groups for responsive image styles?",
+      "options": [
+        {
+          "key": "A",
+          "text": "mytheme.breakpoints.yml"
+        },
+        {
+          "key": "B",
+          "text": "mytheme.responsive.yml"
+        },
+        {
+          "key": "C",
+          "text": "breakpoints in libraries.yml"
+        },
+        {
+          "key": "D",
+          "text": "Olivero hard-codes breakpoints; custom themes cannot add them"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "Breakpoints live in EXTENSION.breakpoints.yml and are used by Responsive Image.",
+      "notes": "Originally studied as int-135.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/theming-drupal/working-with-breakpoints-in-drupal",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-203",
+      "level": "intermediate",
+      "domain": "front-end",
+      "question": "A leftover Twig variable in a node template is usually filled in preprocess. If you see {{ content.field_tags }} empty but the field has values, check:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whether Manage display hides the field for that view mode, or a module unset it in preprocess"
+        },
+        {
+          "key": "B",
+          "text": "Whether PHP 8.3 deleted Twig variables"
+        },
+        {
+          "key": "C",
+          "text": "Whether Claro strips fields on the front end"
+        },
+        {
+          "key": "D",
+          "text": "Whether Recipes clear field output"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "content.* only contains fields that the view mode displays (and that preprocess did not unset). Hidden fields belong in $variables['node']->get('field_tags'), not in content.",
+      "notes": "Originally studied as int-136.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/theming-drupal/twig-in-drupal/working-with-twig-templates",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-204",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "Drupal 11 plugin discovery prefers which definition style?",
+      "options": [
+        {
+          "key": "A",
+          "text": "hook_block_info() in .module"
+        },
+        {
+          "key": "B",
+          "text": "Doctrine annotations in the docblock only"
+        },
+        {
+          "key": "C",
+          "text": "PHP attributes such as #[Block] / #[ContentEntityType] on the class"
+        },
+        {
+          "key": "D",
+          "text": "YAML in routing.yml for every plugin type"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi_select": false,
+      "explanation": "Annotations are legacy. Drupal 10.2+ / 11 plugin types use PHP 8 attributes. routing.yml is for routes, not plugin discovery in general.",
+      "notes": "Originally studied as int-137.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/node/3395582",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-205",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "Object-oriented hooks in Drupal 11.1+ are declared with:",
+      "options": [
+        {
+          "key": "A",
+          "text": "#[Route] on a controller"
+        },
+        {
+          "key": "B",
+          "text": "#[Hook('entity_presave')] on a class method (often in src/Hook/)"
+        },
+        {
+          "key": "C",
+          "text": "hook_entity_presave still required; attributes are ignored"
+        },
+        {
+          "key": "D",
+          "text": "An event subscriber named entity_presave"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Drupal 11.1 introduces attribute-based hooks. Procedural hooks still work. #[Route] is Symfony routing, not a Drupal hook.",
+      "notes": "Originally studied as int-138.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/node/3442349",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-206",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "EntityQuery in Drupal 11 without accessCheck():",
+      "options": [
+        {
+          "key": "A",
+          "text": "Defaults to checking access, silently"
+        },
+        {
+          "key": "B",
+          "text": "Throws a logic exception; you must call accessCheck(TRUE) or accessCheck(FALSE)"
+        },
+        {
+          "key": "C",
+          "text": "Is ignored because SQL views enforce access"
+        },
+        {
+          "key": "D",
+          "text": "Only fails in PHPUnit kernel tests"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Since Drupal 9.2 the accessCheck() call is required. Omitting it is an error. Use TRUE for user-facing lists and FALSE only when you intentionally bypass entity access.",
+      "notes": "Originally studied as int-139.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/node/3201242",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-207",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "A custom block plugin needs the entity type manager. The Drupal 11 way is:",
+      "options": [
+        {
+          "key": "A",
+          "text": "new EntityTypeManager() in the constructor"
+        },
+        {
+          "key": "B",
+          "text": "\\Drupal::entityTypeManager() inside build() is the only allowed style"
+        },
+        {
+          "key": "C",
+          "text": "Implement ContainerFactoryPluginInterface and inject entity_type.manager via create()"
+        },
+        {
+          "key": "D",
+          "text": "Put the ID in routing.yml options"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi_select": false,
+      "explanation": "Plugins that need services implement ContainerFactoryPluginInterface (or use a factory) and receive the container in create(). Controllers use ContainerInjectionInterface. Avoid new'ing core services.",
+      "notes": "Originally studied as int-140.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/plugin-api",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-208",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "A controller should receive the current request. Correct Drupal 11 pattern:",
+      "options": [
+        {
+          "key": "A",
+          "text": "global $request"
+        },
+        {
+          "key": "B",
+          "text": "Type-hint Symfony\\Component\\HttpFoundation\\Request on the controller method; the argument resolver provides it"
+        },
+        {
+          "key": "C",
+          "text": "\\Drupal::request() is removed in Drupal 11"
+        },
+        {
+          "key": "D",
+          "text": "Read php://input in the constructor"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Controller methods can type-hint Request (and route parameters). The argument resolver injects them. \\Drupal::request() still exists but is the procedural fallback.",
+      "notes": "Originally studied as int-141.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/routing-system/introductory-drupal-8-routes-and-controllers-example",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-209",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "Render array cache metadata: tags, contexts, max-age. Which is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "tags invalidate; contexts vary; max-age is lifetime in seconds (0 means do not cache)"
+        },
+        {
+          "key": "B",
+          "text": "tags vary the cache; contexts invalidate; max-age is always PERMANENT in D11"
+        },
+        {
+          "key": "C",
+          "text": "Only tags exist in Drupal 11; contexts moved to Symfony"
+        },
+        {
+          "key": "D",
+          "text": "max-age -1 means bubble to the parent and skip this element"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "Cache::PERMANENT is -1. 0 means uncacheable. Tags (e.g. node:12) invalidate. Contexts (user.permissions, url) create variants.",
+      "notes": "Originally studied as int-142.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/cache-api",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-210",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "Which cache tag is invalidated when node 12 is saved?",
+      "options": [
+        {
+          "key": "A",
+          "text": "node_list and node:12 (and often 4xx-response is unrelated)"
+        },
+        {
+          "key": "B",
+          "text": "user:12"
+        },
+        {
+          "key": "C",
+          "text": "config:node.type.article only"
+        },
+        {
+          "key": "D",
+          "text": "cache.menu"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "Node save invalidates node:{nid} and node_list (and bundle list tags). That is why Views listings update.",
+      "notes": "Originally studied as int-143.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/cache-api",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-211",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "services.yml for mymodule.foo that needs the current user:",
+      "options": [
+        {
+          "key": "A",
+          "text": "arguments: ['@current_user'] on the service definition, class with a UserSession constructor argument"
+        },
+        {
+          "key": "B",
+          "text": "arguments: ['%current_user%']"
+        },
+        {
+          "key": "C",
+          "text": "tags: [current_user]"
+        },
+        {
+          "key": "D",
+          "text": "Drupal 11 forbids injecting current_user; use uid 0"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "Inject @current_user. The percent syntax is a parameter, not a service. Tags mark subscribers/plugins, they do not inject the account.",
+      "notes": "Originally studied as int-144.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/services-and-dependency-injection/services-and-dependency-injection-in-drupal-8",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-212",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "A Drupal 11 custom module needs a route to a form class. routing.yml _controller vs _form:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Use _form: '\\Drupal\\mymodule\\Form\\SettingsForm' for FormInterface forms"
+        },
+        {
+          "key": "B",
+          "text": "Use _controller for all forms; _form was removed in Symfony 7"
+        },
+        {
+          "key": "C",
+          "text": "Use _entity_form only; custom forms are illegal"
+        },
+        {
+          "key": "D",
+          "text": "Put the form class in *.links.menu.yml"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "_form points at a Form API class. _controller points at a controller method. _entity_form is for entity form handlers. Symfony 7 did not remove _form.",
+      "notes": "Originally studied as int-145.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/routing-system/structure-of-routes",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-213",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "hook_update_N vs hook_post_update_NAME in Drupal 11:",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are identical"
+        },
+        {
+          "key": "B",
+          "text": "update_N is numbered schema updates (often DB); post_update runs after those, is named, and is typical for config/entity updates"
+        },
+        {
+          "key": "C",
+          "text": "post_update is Drupal 7 only"
+        },
+        {
+          "key": "D",
+          "text": "Drupal 11 allows only attribute-based updates; both hooks are removed"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "That split is unchanged. post_update functions are tracked by name in key_value and should be empty of hook_update_N numbering.",
+      "notes": "Originally studied as int-146.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/update-api",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-214",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "Which PHPUnit test type boots a full Drupal site with a browser-like client?",
+      "options": [
+        {
+          "key": "A",
+          "text": "UnitTestCase"
+        },
+        {
+          "key": "B",
+          "text": "KernelTestBase"
+        },
+        {
+          "key": "C",
+          "text": "BrowserTestBase (functional)"
+        },
+        {
+          "key": "D",
+          "text": "BuildTestBase for every module test"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "multi_select": false,
+      "explanation": "Unit tests mock everything. Kernel tests boot a limited container + database. BrowserTestBase is a functional test with Mink. Drupal 11 uses PHPUnit 10.",
+      "notes": "Originally studied as int-147.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/automated-testing/phpunit-in-drupal",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-215",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "JSON:API writes (POST/PATCH) on Drupal 11 require:",
+      "options": [
+        {
+          "key": "A",
+          "text": "No authentication; JSON:API is always anonymous-write"
+        },
+        {
+          "key": "B",
+          "text": "Authentication plus entity create/update access; often REST/JSON:API write is limited by permissions and CSRF/oauth setup"
+        },
+        {
+          "key": "C",
+          "text": "HAL module"
+        },
+        {
+          "key": "D",
+          "text": "The Forum module"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "JSON:API respects entity access. Writes need a method of authentication and the right permissions. HAL is gone from core.",
+      "notes": "Originally studied as int-148.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-216",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "AccessResult::forbiddenIf($cond) vs allowedIfHasPermission:",
+      "options": [
+        {
+          "key": "A",
+          "text": "forbiddenIf() can force deny; allowedIfHasPermission() is a maybe-allow that still combines with other results via orIf/andIf"
+        },
+        {
+          "key": "B",
+          "text": "They are aliases"
+        },
+        {
+          "key": "C",
+          "text": "forbiddenIf is removed in Drupal 11"
+        },
+        {
+          "key": "D",
+          "text": "allowedIfHasPermission bypasses hook_entity_access"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "Access results are combined. Neutral + allowed = allowed; any forbidden wins. Use forbidden for hard denials.",
+      "notes": "Originally studied as int-149.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/entity-api/entity-access",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-217",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "State vs config in Drupal 11:",
+      "options": [
+        {
+          "key": "A",
+          "text": "State (keyvalue) is environment-specific runtime (last cron run); config is exportable site settings"
+        },
+        {
+          "key": "B",
+          "text": "They are the same storage"
+        },
+        {
+          "key": "C",
+          "text": "State is exported to config/sync by default"
+        },
+        {
+          "key": "D",
+          "text": "Config cannot be overridden in settings.php"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "\\Drupal::state() is not meant for CMI. $config overrides in settings.php still work for config objects.",
+      "notes": "Originally studied as int-150.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/conducting-a-drupal-project/managing-configuration",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-218",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "\\Drupal\\Core\\Messenger\\MessengerInterface replaces which removed procedural helper?",
+      "options": [
+        {
+          "key": "A",
+          "text": "drupal_set_message()"
+        },
+        {
+          "key": "B",
+          "text": "drupal_render()"
+        },
+        {
+          "key": "C",
+          "text": "entity_load()"
+        },
+        {
+          "key": "D",
+          "text": "variable_get()"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "drupal_set_message() is long gone. Inject messenger or use \\Drupal::messenger()->addStatus(). entity_load and variable_get were D7-era.",
+      "notes": "Originally studied as int-151.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/node/2774931",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-219",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "A Drupal 11 EventSubscriber must be registered by:",
+      "options": [
+        {
+          "key": "A",
+          "text": "hook_event_info()"
+        },
+        {
+          "key": "B",
+          "text": "A services.yml definition tagged event_subscriber implementing EventSubscriberInterface"
+        },
+        {
+          "key": "C",
+          "text": "Putting the class in src/EventSubscriber is enough with no YAML"
+        },
+        {
+          "key": "D",
+          "text": "An attribute #[Event] on any class in the module root"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "PSR-4 placement is not discovery. The container needs the service + event_subscriber tag (or autoconfigure in some setups). Symfony 7 still uses this pattern.",
+      "notes": "Originally studied as int-152.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/event-system/overview-of-the-event-system",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-220",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "Which routing requirement protects a Drupal 11 admin form from CSRF on a custom GET action link?",
+      "options": [
+        {
+          "key": "A",
+          "text": "_access: 'TRUE'"
+        },
+        {
+          "key": "B",
+          "text": "_csrf_token: 'TRUE' on that route"
+        },
+        {
+          "key": "C",
+          "text": "_format: json"
+        },
+        {
+          "key": "D",
+          "text": "No CSRF exists in Drupal 11 because Symfony 7 handles it globally"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Dangerous GET routes (enable/disable/delete links) should require _csrf_token. Form POST uses Form API tokens separately.",
+      "notes": "Originally studied as int-153.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/routing-system/structure-of-routes",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-221",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "Database API vs Entity API in Drupal 11: updating a node's title in custom code should usually:",
+      "options": [
+        {
+          "key": "A",
+          "text": "db_update('node') because node is a table"
+        },
+        {
+          "key": "B",
+          "text": "Load the node entity, set('title', $value), save(); skip raw SQL on entity tables"
+        },
+        {
+          "key": "C",
+          "text": "Write to node_field_data with $connection->update() always, for performance"
+        },
+        {
+          "key": "D",
+          "text": "Use $_POST['title'] in settings.php"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Entity tables are an implementation detail. Entity save runs presave hooks, cache tag invalidation, field API, and access. Direct SQL skips them.",
+      "notes": "Originally studied as int-154.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/drupal-apis/entity-api",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-222",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "PSR-4 for Drupal 11 module Drupal\\mymodule\\Plugin\\Block\\HelloBlock maps to:",
+      "options": [
+        {
+          "key": "A",
+          "text": "mymodule/src/Plugin/Block/HelloBlock.php"
+        },
+        {
+          "key": "B",
+          "text": "mymodule/lib/Drupal/mymodule/Plugin/Block/HelloBlock.php"
+        },
+        {
+          "key": "C",
+          "text": "mymodule/Plugin/Block/HelloBlock.php"
+        },
+        {
+          "key": "D",
+          "text": "core/modules/mymodule/HelloBlock.php"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "multi_select": false,
+      "explanation": "info.yml plus composer autoload: Drupal\\{machine}\\ maps to src/. D7-style lib/Drupal paths are gone.",
+      "notes": "Originally studied as int-155.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/develop/creating-modules",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-223",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "BigPipe in Drupal 11:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Must be downloaded from contrib"
+        },
+        {
+          "key": "B",
+          "text": "Is a core module that streams placeholders for uncacheable bits while the rest of the page can cache"
+        },
+        {
+          "key": "C",
+          "text": "Replaces Dynamic Page Cache entirely"
+        },
+        {
+          "key": "D",
+          "text": "Only works with Layout Builder"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "big_pipe is core. It pairs with Dynamic Page Cache: cacheable page chrome streams first; personalized placeholders arrive after.",
+      "notes": "Originally studied as int-156.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/docs/core-modules-and-themes/core-modules/bigpipe-module",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "int-224",
+      "level": "intermediate",
+      "domain": "back-end",
+      "question": "You write a Drupal 11 Block plugin. Which class-level attribute is the current core style?",
+      "options": [
+        {
+          "key": "A",
+          "text": "@Block(id = \"hello\", admin_label = @Translation(\"Hello\"))"
+        },
+        {
+          "key": "B",
+          "text": "#[Block(id: 'hello', admin_label: new TranslatableMarkup('Hello'))] (Drupal\\Core\\Block\\Attribute\\Block)"
+        },
+        {
+          "key": "C",
+          "text": "#[Route('/block/hello')]"
+        },
+        {
+          "key": "D",
+          "text": "hook_block_info in mymodule.module"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "multi_select": false,
+      "explanation": "Use the Block PHP attribute. The Doctrine @Block annotation is the old discovery format. hook_block_info is Drupal 7.",
+      "notes": "Originally studied as int-157.",
+      "source": {
+        "site": "Original Drupal 11 study item",
+        "url": "https://www.drupal.org/node/3395582",
+        "retrieved": "2026-12-29"
+      },
+      "tags": [
+        "drupal11-delta",
+        "original"
+      ],
+      "attempts": []
     }
   ]
 }
