@@ -615,10 +615,7 @@
         let logText = "";
         used.forEach(function (tid) {
           const t = (currentLevel.tools || []).find(function (x) { return x.id === tid; });
-          if (t) logText += "$ " + t.label + "
-" + t.output + "
-
-";
+          if (t) logText += "$ " + t.label + "\n" + t.output + "\n\n";
         });
         h += '<pre>' + esc(logText.trim()) + '</pre>';
       }
@@ -725,7 +722,7 @@
         h += '<button type="button" class="opt' + (sel ? " sel" : "") + '" data-fail-diag="' + esc(fd.id) + '"><span class="r"></span><span>' + esc(fd.label) + '</span></button>';
       });
       if (diagnosisId && !diagnosisAccepted) {
-        h += '<p class="warn mt-8" style="font-size:12.5px">Look closely at the trace above — that diagnosis doesn't match this run's outcome (' + esc(r.outcome) + ').</p>';
+        h += '<p class="warn mt-8" style="font-size:12.5px">Look closely at the trace above — that diagnosis does not match this run outcome (' + esc(r.outcome) + ').</p>';
       }
       h += '<div class="mt-12"><button type="button" class="btn full" id="btnRetryBuild"' + (diagnosisAccepted ? "" : " disabled") + '>Retry Build (Run #' + (attempts + 1) + ')</button></div>';
       h += '</div>';
@@ -746,7 +743,7 @@
   function renderPredictionPanel() {
     let h = '<section class="panel">';
     h += '<div class="lbl"><span>Step 3 · Predict Before Running</span></div>';
-    h += '<p class="mut" style="font-size:13px;margin-bottom:8px">Commit what <strong>your current build</strong> will do when executed. Predictions are graded against your actual build's behavior.</p>';
+    h += '<p class="mut" style="font-size:13px;margin-bottom:8px">Commit what <strong>your current build</strong> will do when executed. Predictions are graded against your actual build behavior.</p>';
     (currentLevel.predictions || []).forEach(function (pr, i) {
       const sel = predictionId === pr.id;
       h += '<button type="button" class="opt' + (sel ? " sel" : "") + '" data-predict="' + esc(pr.id) + '"><span class="k">' + String.fromCharCode(65 + i) + '</span><span>' + esc(pr.label) + '</span></button>';
@@ -1131,5 +1128,6 @@
     render();
   }
 
+  window.addEventListener('hashchange', bootFromHash);
   bootFromHash();
 })();
