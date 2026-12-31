@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acquia Developer Arcade</title>
+  <meta name="description" content="Jeopardy, Wheel of Fortune, Hangman, Trivial Pursuit, and Anticipation study games for the Acquia Certified Developer exam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../quiz/quiz.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body class="arcade-body">
+  <header class="chrome">
+    <a class="brand" href="./">Arcade</a>
+    <a href="../quiz/">Quiz</a>
+    <a href="../slides/">Slides</a>
+    <a href="../cheat-sheets/">Cheats</a>
+    <span class="meta" id="meta">Loading bank…</span>
+  </header>
+
+  <main class="wrap arcade-wrap">
+    <p id="loadError" class="error" hidden></p>
+
+    <section id="hub" class="screen">
+      <p class="kicker">Acquia Certified Developer · Drupal 11</p>
+      <h1>Study arcade</h1>
+      <p class="lede">The same practice bank, recast as living-room trivia. Jeopardy, Wheel of Fortune, Hangman, Trivial Pursuit, and an Anticipation-style board that draws the answer while you think. Unofficial study games — not affiliated with those shows.</p>
+      <div class="cabinets" id="cabinets"></div>
+      <p class="lede small">Prefer a straight exam? Open the <a href="../quiz/">classic practice quiz</a> (blueprint mocks, hard drills, 90-minute timer).</p>
+    </section>
+
+    <section id="table" class="screen" hidden>
+      <p class="kicker" id="gameKicker"></p>
+      <div class="game-head">
+        <h1 id="gameTitle"></h1>
+        <button type="button" class="ghost" id="backHub">Arcade</button>
+      </div>
+      <p class="lede" id="gameHelp"></p>
+      <div id="gameHud" class="hud"></div>
+      <div id="gameRoot"></div>
+    </section>
+  </main>
+
+  <p class="hint" id="hint"></p>
+  <script src="arcade.js"></script>
+</body>
+</html>

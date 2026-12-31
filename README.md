@@ -4,6 +4,8 @@ Progressive project-based preparation for the **Acquia Certified Developer** exa
 
 Build a real **Community Events Portal** with Drupal 11 + DDEV while practicing the exact scenario-style skills the exam tests.
 
+**[Open the study arcade](https://lquessenberry.github.io/acquia-developer-speedrun/games/)** — Jeopardy, Wheel of Fortune, Hangman, Trivial Pursuit, and an Anticipation-style board, all using the same question bank.
+
 **[Open the interactive slideshow](https://lquessenberry.github.io/acquia-developer-speedrun/slides/)** — keyboard navigation, domain quizzes, copyable DDEV commands, and a checklist that saves in your browser.
 
 **[Open the practice quiz](https://lquessenberry.github.io/acquia-developer-speedrun/quiz/)** — 483 questions from free public mocks, original Drupal 11 deltas, and hard drills, timed blueprint exams, Twig, PHP and Drupal 11 syntax-trap drills, and study or exam mode.
@@ -45,7 +47,19 @@ To run the site locally:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/quiz/.
+Then open http://localhost:8000/games/ for the arcade, or http://localhost:8000/quiz/ for the classic quiz.
+
+## Study arcade
+
+Five living-room trivia games on the exam bank (unofficial homages, not affiliated with those shows):
+
+| Game | How it uses the bank |
+| --- | --- |
+| Jeopardy | 4 domain categories × $200–$1000, then a Final wager |
+| Wheel of Fortune | Short correct answers as puzzles; spin, consonants, $250 vowels |
+| Hangman | Same phrase pool; six misses; the exam question is the clue |
+| Trivial Pursuit | 24-space board, four domain wedges, championship clue |
+| Anticipation | Spinner + colored track; the answer draws itself while you interrupt with A–D |
 
 ## Exam Domains
 - Fundamentals (HTML/CSS, JS, Git) — 10%
